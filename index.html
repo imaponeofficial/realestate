@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImapOne — The Future of Real Estate, In Your Hands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   RESET & VARIABLES
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E2C97E;
+  --gold-dark: #9A7030;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark-2: #1A1A1A;
+  --dark-3: #222222;
+  --dark-4: #2E2E2E;
+  --white: #FAFAFA;
+  --gray: #888888;
+  --gray-light: #AAAAAA;
+  --border: rgba(201,168,76,0.15);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.container-sm { max-width: 900px; margin: 0 auto; padding: 0 48px; }
+
+.section { padding: 120px 0; }
+.section-sm { padding: 80px 0; }
+
+.gold { color: var(--gold); }
+.gold-grad {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 300; line-height: 1.1; }
+h1 { font-size: clamp(3rem, 6vw, 6rem); }
+h2 { font-size: clamp(2.2rem, 4vw, 4rem); }
+h3 { font-size: clamp(1.6rem, 2.5vw, 2.5rem); }
+h4 { font-size: 1.4rem; }
+
+p { color: var(--gray-light); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--black);
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  transform: translateY(-2px);
+  box-shadow: 0 20px 60px rgba(201,168,76,0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+.btn-outline:hover {
+  background: rgba(201,168,76,0.08);
+  transform: translateY(-2px);
+}
+
+.divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 24px 0;
+}
+
+/* ============================================================
+   NOISE TEXTURE OVERLAY
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 24px 0;
+  transition: all 0.5s ease;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-light);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-lang {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--gray);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+.nav-lang i { color: var(--gold); font-size: 0.9rem; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 140px 0 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+    var(--black);
+}
+
+.hero-image-wrap {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 52%;
+  overflow: hidden;
+}
+.hero-image-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--black) 0%, rgba(10,10,10,0.3) 40%, transparent 70%);
+  z-index: 1;
+}
+.hero-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  filter: grayscale(20%);
+}
+/* Placeholder when no image */
+.hero-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--dark-2), var(--dark-3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-image-placeholder .placeholder-text {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--dark-4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-title { letter-spacing: -0.02em; }
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  margin-top: 28px;
+  font-size: 1.05rem;
+  max-width: 480px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  margin-top: 48px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  margin-top: 80px;
+  display: flex;
+  gap: 60px;
+}
+.stat-item { }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-num span { color: var(--gold); }
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 6px;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: float 3s ease-in-out infinite;
+}
+.scroll-indicator i { color: var(--gold); font-size: 1rem; }
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ============================================================
+   WHAT IS IMAPONE
+   ============================================================ */
+#about {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--dark);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+.about-image-frame {
+  position: relative;
+}
+.about-image-frame::after {
+  content: '';
+  position: absolute;
+  inset: -16px -16px 16px 16px;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+.about-image-frame img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+.about-image-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--dark-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-ph {
+  text-align: center;
+  color: var(--dark-4);
+}
+.img-ph i { font-size: 3rem; margin-bottom: 12px; }
+.img-ph p { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+.about-text .description { font-size: 1.05rem; line-height: 1.9; margin-top: 20px; }
+.about-features { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+.about-feature {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.about-feature:hover { border-color: var(--border); }
+.about-feature-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.about-feature h4 { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; color: var(--white); margin-bottom: 4px; letter-spacing: 0.05em; }
+.about-feature p { font-size: 0.85rem; }
+
+/* ============================================================
+   PLATFORM FEATURES — GUIDED TOUR
+   ============================================================ */
+#features { background: var(--black); }
+.features-header { text-align: center; margin-bottom: 80px; }
+.features-header h2 { max-width: 600px; margin: 0 auto; }
+.features-header p { margin-top: 20px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+.feature-showcase {
+  display: grid;
+  gap: 2px;
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  min-height: 480px;
+}
+.feature-row.reverse { direction: rtl; }
+.feature-row.reverse > * { direction: ltr; }
+
+.feature-visual {
+  background: var(--dark-2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.feature-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.feature-visual:hover img { transform: scale(1.03); }
+.feature-visual .img-ph { color: var(--dark-4); }
+.feature-visual .img-ph i { font-size: 4rem; }
+
+.feature-num {
+  position: absolute;
+  top: 24px; left: 24px;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 300;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  z-index: 0;
+}
+
+.feature-panel {
+  background: var(--dark-2);
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid transparent;
+  transition: border-color 0.4s;
+}
+.feature-panel:hover { border-color: var(--border); }
+
+.feature-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.feature-panel h3 { font-size: 2rem; margin-bottom: 20px; }
+.feature-panel p { font-size: 0.95rem; line-height: 1.8; }
+
+.feature-bullets {
+  margin-top: 28px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.feature-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--gray-light);
+}
+.feature-bullets li i {
+  color: var(--gold);
+  font-size: 0.75rem;
+  width: 16px;
+}
+
+/* ============================================================
+   MAP SECTION
+   ============================================================ */
+#map-feature {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: center;
+}
+.map-text { }
+.map-visual {
+  position: relative;
+  border: 1px solid var(--border);
+}
+.map-visual img { width: 100%; height: 420px; object-fit: cover; display: block; }
+.map-visual .img-ph { height: 420px; background: var(--dark-3); display: flex; align-items: center; justify-content: center; }
+.map-badge {
+  position: absolute;
+  bottom: -1px; left: -1px;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.map-badge i { color: var(--gold); }
+.map-badge span { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-light); }
+
+.map-points {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.map-point {
+  padding: 20px;
+  border: 1px solid var(--border);
+  transition: border-color 0.3s, background 0.3s;
+}
+.map-point:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.03);
+}
+.map-point i { color: var(--gold); margin-bottom: 10px; font-size: 1.1rem; }
+.map-point h4 { font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+.map-point p { font-size: 0.78rem; }
+
+/* ============================================================
+   DASHBOARD SECTION
+   ============================================================ */
+#dashboard-feature { background: var(--black); }
+.dash-header { margin-bottom: 60px; }
+.dash-screen {
+  position: relative;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.dash-screen img { width: 100%; display: block; }
+.dash-screen .img-ph { height: 540px; background: var(--dark-2); display: flex; align-items: center; justify-content: center; }
+
+.dash-chrome {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 36px;
+  background: var(--dark-3);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dash-dot.r { background: #FF5F57; }
+.dash-dot.y { background: #FEBC2E; }
+.dash-dot.g { background: #28C840; }
+.dash-url {
+  margin-left: 16px;
+  font-size: 0.65rem;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+  font-family: monospace;
+}
+
+.dash-metrics {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.dash-metric {
+  padding: 36px 30px;
+  background: var(--dark-2);
+  border-top: 2px solid transparent;
+  transition: border-color 0.3s;
+  text-align: center;
+}
+.dash-metric:hover { border-top-color: var(--gold); }
+.dash-metric i { color: var(--gold); font-size: 1.4rem; margin-bottom: 16px; }
+.dash-metric .num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+}
+.dash-metric .desc { font-size: 0.75rem; color: var(--gray); margin-top: 8px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ============================================================
+   AI CHATBOT
+   ============================================================ */
+#chatbot-feature {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.chat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.chat-demo {
+  background: var(--dark-3);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  overflow: hidden;
+}
+.chat-demo-header {
+  padding: 16px 20px;
+  background: var(--dark-2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chat-demo-header i { color: var(--gold); }
+.chat-demo-header span { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-light); }
+.chat-demo-header .dot {
+  margin-left: auto;
+  width: 8px; height: 8px;
+  background: #2ECC71;
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.chat-messages { padding: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 300px; }
+.chat-msg {
+  max-width: 80%;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border-radius: 2px;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--white);
+}
+.chat-msg.bot {
+  align-self: flex-start;
+  background: var(--dark-2);
+  border: 1px solid var(--border);
+  color: var(--gray-light);
+}
+.chat-msg.bot strong { color: var(--gold); }
+.chat-input-row {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.chat-input-row span {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--dark-2);
+  border: 1px solid var(--border);
+  color: var(--gray);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+.chat-send {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.chat-text .description { font-size: 1rem; line-height: 1.9; margin-top: 20px; }
+.chat-perks {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.chat-perk {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  border-left: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.chat-perk:hover { border-left-color: var(--gold); }
+.chat-perk i { color: var(--gold); width: 20px; }
+.chat-perk p { font-size: 0.85rem; margin: 0; }
+
+/* ============================================================
+   LANGUAGES STRIP
+   ============================================================ */
+#languages {
+  background: var(--dark-2);
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.lang-strip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+}
+.lang-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 32px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  border-right: 1px solid var(--border);
+  transition: color 0.3s;
+}
+.lang-item:hover { color: var(--gold); }
+.lang-item .flag { font-size: 1.2rem; }
+.lang-strip-inner {
+  display: flex;
+  gap: 0;
+  animation: slide 20s linear infinite;
+}
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.lang-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+  padding: 0 40px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   BUSINESS MODEL
+   ============================================================ */
+#model { background: var(--black); }
+.model-header { max-width: 680px; margin-bottom: 80px; }
+
+.model-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.model-card {
+  background: var(--dark-2);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.model-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.model-card:hover { transform: translateY(-4px); }
+.model-card:hover::before { opacity: 1; }
+.model-card-num {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 300;
+  color: rgba(201,168,76,0.1);
+  line-height: 1;
+  position: absolute;
+  top: 20px; right: 24px;
+}
+.model-card-icon {
+  width: 48px; height: 48px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.model-card h4 {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+.model-card p { font-size: 0.875rem; line-height: 1.8; }
+
+.model-highlight {
+  margin-top: 60px;
+  padding: 60px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(201,168,76,0.02));
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.model-highlight-title {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+.commission-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.commission-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.commission-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: var(--dark-4);
+  position: relative;
+}
+.commission-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+}
+.commission-label {
+  font-size: 0.78rem;
+  color: var(--gray-light);
+  width: 120px;
+  flex-shrink: 0;
+}
+.commission-pct {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--gold);
+  width: 50px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   SCALE MODEL (HOW TO GROW)
+   ============================================================ */
+#scale { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.scale-header { text-align: center; margin-bottom: 80px; }
+.scale-header h2 { max-width: 560px; margin: 0 auto; }
+
+.scale-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+.scale-steps::before {
+  content: '';
+  position: absolute;
+  top: 40px; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), var(--gold), var(--border), transparent);
+  z-index: 0;
+}
+.scale-step {
+  padding: 0 24px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.scale-step-num {
+  width: 80px; height: 80px;
+  margin: 0 auto 28px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--gold);
+  transition: background 0.3s, border-color 0.3s;
+}
+.scale-step:hover .scale-step-num {
+  background: rgba(201,168,76,0.06);
+  border-color: var(--gold);
+}
+.scale-step h4 {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.scale-step p { font-size: 0.82rem; }
+
+.scale-note {
+  margin-top: 60px;
+  padding: 36px 48px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.scale-note i { color: var(--gold); font-size: 1.4rem; flex-shrink: 0; }
+.scale-note p { font-size: 0.9rem; line-height: 1.7; margin: 0; }
+.scale-note p strong { color: var(--white); }
+
+/* ============================================================
+   EXCLUSIVITY SECTION
+   ============================================================ */
+#exclusivity { background: var(--black); }
+.excl-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+.excl-visual {
+  position: relative;
+}
+.excl-map-frame {
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+}
+.excl-map-frame img { width: 100%; height: 400px; object-fit: cover; display: block; }
+.excl-map-frame .img-ph { height: 400px; background: var(--dark-3); display: flex; align-items: center; justify-content: center; }
+
+.city-pin {
+  position: absolute;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201,168,76,0.3), 0 0 0 8px rgba(201,168,76,0.1);
+  animation: pulse-pin 2s ease-in-out infinite;
+}
+@keyframes pulse-pin {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(201,168,76,0.3), 0 0 0 8px rgba(201,168,76,0.1); }
+  50% { box-shadow: 0 0 0 8px rgba(201,168,76,0.2), 0 0 0 16px rgba(201,168,76,0.05); }
+}
+.city-pin.paris { top: 35%; left: 48%; }
+.city-pin.madrid { top: 58%; left: 35%; }
+.city-pin.lisbon { top: 62%; left: 22%; }
+.city-pin.lyon { top: 48%; left: 50%; }
+.city-pin.barcelona { top: 55%; left: 43%; }
+
+.city-tooltip {
+  position: absolute;
+  background: var(--dark);
+  border: 1px solid var(--gold);
+  padding: 8px 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+  transform: translate(16px, -50%);
+  pointer-events: none;
+}
+.city-pin.paris + .city-tooltip { top: 35%; left: 52%; }
+
+.excl-badge {
+  position: absolute;
+  bottom: 24px; right: 24px;
+  background: var(--black);
+  border: 1px solid var(--gold);
+  padding: 16px 20px;
+  text-align: center;
+}
+.excl-badge .num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold);
+  display: block;
+}
+.excl-badge .txt { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); }
+
+.excl-text h2 { margin-bottom: 24px; }
+.excl-text p { font-size: 0.95rem; line-height: 1.9; }
+.excl-list {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.excl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.excl-item:first-child { border-top: 1px solid var(--border); }
+.excl-item i { color: var(--gold); margin-top: 4px; flex-shrink: 0; }
+.excl-item p { font-size: 0.875rem; margin: 0; }
+.excl-item p strong { color: var(--white); }
+
+/* ============================================================
+   TRY IT — ACCESS
+   ============================================================ */
+#try {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.try-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.try-text h2 { margin-bottom: 20px; }
+.try-text p { font-size: 0.95rem; line-height: 1.8; margin-bottom: 32px; }
+.try-credentials {
+  background: var(--dark-3);
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin-bottom: 32px;
+}
+.try-credentials h4 {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.cred-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cred-row:last-child { border-bottom: none; }
+.cred-row i { color: var(--gray); font-size: 0.85rem; width: 20px; }
+.cred-row .cred-lbl { font-size: 0.7rem; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; width: 60px; }
+.cred-row .cred-val { font-size: 0.85rem; color: var(--white); font-family: monospace; }
+
+.try-visual {
+  position: relative;
+}
+.try-screen {
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+.try-screen img { width: 100%; display: block; }
+.try-screen .img-ph { height: 420px; background: var(--dark-2); display: flex; align-items: center; justify-content: center; }
+.try-note {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: var(--gray);
+  text-align: center;
+}
+.try-note i { color: var(--gold); margin-right: 6px; }
+
+/* ============================================================
+   TESTIMONIALS / QUOTE
+   ============================================================ */
+#quote {
+  background: var(--black);
+  text-align: center;
+}
+.quote-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.quote-mark {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 300;
+  color: rgba(201,168,76,0.15);
+  line-height: 0.8;
+  margin-bottom: 24px;
+}
+.quote-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.5;
+}
+.quote-author {
+  margin-top: 32px;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ============================================================
+   CTA FINAL
+   ============================================================ */
+#cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+}
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(201,168,76,0.08) 0%, transparent 60%);
+}
+.cta-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.cta-content h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 24px; }
+.cta-content p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 48px; }
+.cta-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.cta-fine {
+  margin-top: 32px;
+  font-size: 0.75rem;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  padding: 60px 0 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.footer-brand h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.footer-brand h3 span { color: var(--gold); }
+.footer-brand p { font-size: 0.85rem; max-width: 280px; }
+.footer-col h5 {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul li a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s;
+}
+.footer-col ul li a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-bottom p { font-size: 0.75rem; color: var(--gray); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .container { padding: 0 32px; }
+  .container-sm { padding: 0 32px; }
+  h1 { font-size: 3.5rem; }
+  h2 { font-size: 2.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .feature-row { grid-template-columns: 1fr; min-height: auto; }
+  .feature-row.reverse { direction: ltr; }
+  .map-grid { grid-template-columns: 1fr; gap: 48px; }
+  .chat-grid { grid-template-columns: 1fr; gap: 48px; }
+  .model-cards { grid-template-columns: 1fr; }
+  .scale-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .scale-steps::before { display: none; }
+  .excl-grid { grid-template-columns: 1fr; gap: 48px; }
+  .try-grid { grid-template-columns: 1fr; gap: 48px; }
+  .dash-metrics { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .model-highlight { grid-template-columns: 1fr; gap: 40px; }
+  .hero-image-wrap { opacity: 0.3; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  h1 { font-size: 2.8rem; }
+  .section { padding: 80px 0; }
+  .nav-links { display: none; }
+  .hero-stats { gap: 32px; flex-wrap: wrap; }
+  .scale-steps { grid-template-columns: 1fr; }
+  .dash-metrics { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  .map-points { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  #hero { overflow: hidden; }
+  .hero-image-wrap { width: 100%; opacity: 0.15; }
+}
+
+/* ============================================================
+   LANG SWITCHER
+   ============================================================ */
+.lang-switcher { position: relative; }
+.lang-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.35);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+  color: var(--gray-light);
+  transition: all 0.3s;
+}
+.lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+.lang-btn .flag { font-size: 1rem; }
+.lang-btn i { font-size: 0.6rem; transition: transform 0.3s; }
+.lang-btn.open i { transform: rotate(180deg); }
+.lang-dropdown {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: var(--dark-2);
+  border: 1px solid rgba(201,168,76,0.35);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  min-width: 180px;
+  opacity: 0; visibility: hidden;
+  transform: translateY(-6px);
+  transition: all 0.25s ease;
+  z-index: 9999;
+}
+.lang-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); }
+.lang-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-size: 0.82rem; color: var(--gray-light);
+  transition: background 0.2s, color 0.2s;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.lang-option:last-child { border-bottom: none; }
+.lang-option:hover { background: var(--dark-3); color: var(--white); }
+.lang-option.active { color: var(--gold); font-weight: 500; }
+.lang-option.active::after { content: '✓'; margin-left: auto; color: var(--gold); font-size: 0.75rem; }
+.lang-option .flag { font-size: 1.1rem; }
+
+/* ============================================================
+   THEME TOGGLE
+   ============================================================ */
+.theme-btn {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.35);
+  cursor: pointer;
+  color: var(--gray-light);
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+.theme-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ============================================================
+   LIGHT THEME
+   ============================================================ */
+body.light {
+  --black: #FFFFFF;
+  --dark: #F5F3EE;
+  --dark-2: #EDEAE3;
+  --dark-3: #E4E0D6;
+  --dark-4: #D5D0C4;
+  --white: #111111;
+  --gray: #555555;
+  --gray-light: #444444;
+  --border: rgba(140,100,30,0.15);
+}
+body.light nav.scrolled { background: rgba(255,255,255,0.97); }
+body.light .lang-dropdown { background: #fff; box-shadow: 0 8px 40px rgba(0,0,0,0.12); }
+body.light .lang-option { color: #444; border-bottom-color: rgba(0,0,0,0.05); }
+body.light .lang-option:hover { background: #f5f3ee; color: #111; }
+body.light .hero-bg { background:
+  radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+  radial-gradient(ellipse 50% 80% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%),
+  #FFFFFF; }
+body.light .hero-image-wrap::before { background: linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,0.5) 40%, transparent 70%); }
+body.light .hero-image-placeholder { background: linear-gradient(135deg, #F5F3EE, #EDEAE3); }
+body.light .cta-bg { background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(201,168,76,0.06) 0%, transparent 60%); }
+body.light footer { background: #1a1a1a; }
+body.light .about-image-placeholder { background: #EDEAE3; }
+body.light .img-ph { color: #bbb; }
+body.light .theme-btn { color: #555; border-color: rgba(140,100,30,0.3); }
+body.light .theme-btn:hover { color: var(--gold-dark); border-color: var(--gold); }
+body.light .lang-btn { color: #444; border-color: rgba(140,100,30,0.3); }
+body.light .lang-btn:hover { color: var(--gold-dark); border-color: var(--gold); }
+body.light body::before { opacity: 0.2; }
+
+/* ============================================================
+   MOCKUP SECTION
+   ============================================================ */
+#mockup-section {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 100px 0;
+}
+.mockup-grid {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.mockup-text { flex: 1; }
+.mockup-text .label { margin-bottom: 20px; }
+.mockup-text h2 { margin-bottom: 20px; }
+.mockup-text p { font-size: 1rem; line-height: 1.9; margin-top: 16px; }
+.mockup-text .mockup-list {
+  margin-top: 32px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mockup-text .mockup-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--gray-light);
+  font-size: 0.9rem;
+}
+.mockup-text .mockup-list li i {
+  color: var(--gold);
+  margin-top: 3px;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.mockup-text .mockup-cta {
+  margin-top: 40px;
+}
+.mockup-phone-wrap { flex: 1; display: flex; justify-content: center; }
+.phone-mockup {
+  width: 300px;
+  height: 620px;
+  border: 2px solid rgba(201,168,76,0.4);
+  background: #1a1a1a;
+  padding: 6px;
+  border-radius: 35px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.08);
+  position: relative;
+}
+.phone-mockup::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 5px;
+  background: rgba(201,168,76,0.25);
+  border-radius: 10px;
+  z-index: 2;
+}
+.phone-mockup iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  border-radius: 28px;
+  background-color: #fff;
+}
+.phone-iframe-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.phone-iframe-wrap iframe {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  /* 
+    Mockup width ≈ 300px
+    We want the iframe to think it's 300px wide (mobile layout)
+    but cropped so buttons on the right fall outside.
+    Solution: render at 480px wide, scale to fit 300px → scale = 300/480 = 0.625
+    This makes everything ~62% smaller — buttons become tiny
+  */
+  width: 480px;
+  height: 1040px;
+  border: none;
+  display: block;
+  background-color: #0d1b2a;
+  transform: scale(0.625);
+  transform-origin: top left;
+}
+/* Overlays that sit on top of the iframe to block clicks on UI buttons */
+.iframe-overlay {
+  position: absolute;
+  background: transparent;
+  z-index: 100;
+  pointer-events: all;
+  cursor: default;
+}
+@media (max-width: 900px) {
+  .mockup-grid { flex-direction: column; gap: 60px; }
+  .phone-mockup { width: 280px; height: 560px; }
+}
+</style>
+</head>
+<body class="light">
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav id="mainNav">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo">Imap<span>One</span></div>
+      <ul class="nav-links">
+        <li><a href="#features" data-i18n="nav_platform">Platform</a></li>
+        <li><a href="#model" data-i18n="nav_model">Our Model</a></li>
+        <li><a href="#scale" data-i18n="nav_grow">How to Grow</a></li>
+        <li><a href="#exclusivity" data-i18n="nav_exclusivity">Exclusivity</a></li>
+        <li><a href="#try" data-i18n="nav_try">Free Access</a></li>
+      </ul>
+      <div class="nav-cta">
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()">
+            <span class="flag" id="currentFlag">🇬🇧</span>
+            <span id="currentLangName">EN</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <div class="lang-option" onclick="setLang('pt')"><span class="flag">🇧🇷</span> PT</div>
+            <div class="lang-option active" onclick="setLang('en')"><span class="flag">🇬🇧</span> EN</div>
+            <div class="lang-option" onclick="setLang('es')"><span class="flag">🇪🇸</span> ES</div>
+            <div class="lang-option" onclick="setLang('fr')"><span class="flag">🇫🇷</span> FR</div>
+            <div class="lang-option" onclick="setLang('it')"><span class="flag">🇮🇹</span> IT</div>
+          </div>
+        </div>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  
+  <div class="hero-image-wrap">
+    <img src="capa.png" alt="ImapOne Platform">
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="label" style="margin:0;" data-i18n="hero_label">ImapOne — Real Estate Platform</span>
+      </div>
+      
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_1">Your city.</span><br>
+        <span data-i18n="hero_title_2">Your clients.</span><br>
+        <em data-i18n="hero_title_3">Your platform.</em>
+      </h1>
+      
+      <p class="hero-sub" data-i18n="hero_sub">
+        A complete tool designed for real estate agents in Europe who want to present their portfolio in a modern, professional, and unforgettable way — without paying monthly fees.
+      </p>
+      
+      <div class="hero-actions">
+        <a href="#try" class="btn btn-gold">
+          <i class="fa-solid fa-play"></i> <span data-i18n="hero_btn1">Explore the platform</span>
+        </a>
+        <a href="#model" class="btn btn-outline">
+          <i class="fa-solid fa-handshake"></i> <span data-i18n="hero_btn2">Our partnership model</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">10<span>+</span></div>
+          <div class="stat-label" data-i18n="stat1">Languages supported</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1</div>
+          <div class="stat-label" data-i18n="stat2">Agent per city</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">0<span>€</span></div>
+          <div class="stat-label" data-i18n="stat3">Monthly cost</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span data-i18n="scroll">Discover</span>
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHAT IS IMAPONE
+     ============================================================ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-frame reveal">
+        <!-- Replace with a lifestyle or platform image -->
+        <img src="sobre.png" alt="ImapOne Platform Overview" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
+      </div>
+
+      <div class="about-text">
+        <span class="label reveal" data-i18n="about_label">What is ImapOne</span>
+        <h2 class="reveal reveal-delay-1" data-i18n="about_title">More than a listing site.<br>A tool built <em>for you.</em></h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="description reveal reveal-delay-2" data-i18n="about_desc">
+          ImapOne is an interactive platform where you present your entire real estate portfolio on an intelligent map — giving your clients an immersive experience to explore, filter, and fall in love with properties, from wherever they are in the world.
+        </p>
+
+        <div class="about-features">
+          <div class="about-feature reveal reveal-delay-2">
+            <div class="about-feature-icon"><i class="fa-solid fa-map-pin"></i></div>
+            <div>
+              <h4 data-i18n="feat1_title">Interactive Map</h4>
+              <p data-i18n="feat1_desc">All your listings displayed on a dynamic, visual map. Clients search by neighbourhood, type, and price in real time.</p>
+            </div>
+          </div>
+          <div class="about-feature reveal reveal-delay-3">
+            <div class="about-feature-icon"><i class="fa-solid fa-eye"></i></div>
+            <div>
+              <h4 data-i18n="feat2_title">Guided Property Tours</h4>
+              <p data-i18n="feat2_desc">360° images, floor plans, high-resolution photos — all inside an immersive visiting experience, without leaving home.</p>
+            </div>
+          </div>
+          <div class="about-feature reveal reveal-delay-4">
+            <div class="about-feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div>
+              <h4 data-i18n="feat3_title">Professional Dashboard</h4>
+              <p data-i18n="feat3_desc">Track performance, manage your leads, and monitor which listings generate the most interest — all in one place.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PLATFORM FEATURES
+     ============================================================ -->
+<section id="features" class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="features-header reveal">
+      <span class="label" data-i18n="feat_label">The platform</span>
+      <h2 data-i18n="feat_title">Everything your client needs<br>to make a decision.</h2>
+      <p data-i18n="feat_sub">From first glance to closing day, ImapOne gives buyers and renters a complete experience — and gives you control at every step.</p>
+    </div>
+  </div>
+
+  <div class="feature-showcase">
+
+    <!-- Feature 1: Property Cards -->
+    <div class="feature-row">
+      <div class="feature-visual reveal">
+        <div class="feature-num">01</div>
+        <!-- Replace with property card screenshot -->
+        <img src="imoveis.png" alt="Property Listings" style="width:100%; display:block;">
+      </div>
+      <div class="feature-panel reveal reveal-delay-1">
+        <div class="feature-tag" data-i18n="f1_tag">Property listings</div>
+        <h3 data-i18n="f1_title">Cards that communicate elegance and clarity.</h3>
+        <p data-i18n="f1_desc">Each listing has its own visual card with professional photos, price, key details, and a direct access button — designed to capture attention and lead clients to action.</p>
+        <ul class="feature-bullets">
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f1_b1">High-resolution main photo</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f1_b2">Price, area, bedrooms at a glance</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f1_b3">Instant WhatsApp contact button</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f1_b4">Neighbourhood location tag</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Feature 2: Guided Tour -->
+    <div class="feature-row reverse">
+      <div class="feature-visual reveal">
+        <div class="feature-num">02</div>
+        <!-- Replace with guided tour screenshot -->
+        <img src="visita.png" alt="Guided Tour" style="width:100%; display:block;">
+      </div>
+      <div class="feature-panel reveal reveal-delay-1">
+        <div class="feature-tag" data-i18n="f2_tag">Guided tour</div>
+        <h3 data-i18n="f2_title">A full visit without leaving the sofa.</h3>
+        <p data-i18n="f2_desc">Clients explore the property through an immersive, guided experience. No need for a physical visit before they've already fallen in love with the space.</p>
+        <ul class="feature-bullets">
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f2_b1">360° panoramic photos</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f2_b2">Static high-quality image gallery</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f2_b3">Floor plan upload</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f2_b4">Room-by-room navigation</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f2_b5">Full-screen immersive mode</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Feature 3: Dashboard -->
+    <div class="feature-row">
+      <div class="feature-visual reveal">
+        <div class="feature-num">03</div>
+        <!-- Replace with dashboard screenshot -->
+        <img src="dashboard.png" alt="Dashboard" style="width:100%; display:block;">
+      </div>
+      <div class="feature-panel reveal reveal-delay-1">
+        <div class="feature-tag" data-i18n="f3_tag">Your dashboard</div>
+        <h3 data-i18n="f3_title">See everything. Control everything.</h3>
+        <p data-i18n="f3_desc">Your private management panel gives you real-time data on how your listings perform, who's looking, and what generates the most interest — so you can focus on what really matters.</p>
+        <ul class="feature-bullets">
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f3_b1">Views and interactions per listing</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f3_b2">Peak days and hours of activity</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f3_b3">Listing type performance chart</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f3_b4">CRM: leads and client pipeline</span></li>
+          <li><i class="fa-solid fa-check"></i> <span data-i18n="f3_b5">Marketing materials generator</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     MAP SECTION
+     ============================================================ -->
+<section id="map-feature" class="section">
+  <div class="container">
+    <div class="map-grid">
+      <div class="map-text reveal">
+        <span class="label" data-i18n="map_label">Interactive Map</span>
+        <h2 data-i18n="map_title">Your entire city.<br>On a single map.</h2>
+        <div class="divider"></div>
+        <p style="font-size:0.95rem; line-height:1.9;" data-i18n="map_desc">
+          Clients can visually explore the city, filter listings by type, price, and neighbourhood — all in a fluid, intuitive experience. No endless scrolling. Just the map and the right property.
+        </p>
+        <div class="map-points">
+          <div class="map-point reveal reveal-delay-1">
+            <i class="fa-solid fa-filter"></i>
+            <h4 data-i18n="mp1_t">Smart Filters</h4>
+            <p data-i18n="mp1_d">Type, price, rooms and area in real time</p>
+          </div>
+          <div class="map-point reveal reveal-delay-2">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            <h4 data-i18n="mp2_t">Geolocation</h4>
+            <p data-i18n="mp2_d">Shows listings near the client's location</p>
+          </div>
+          <div class="map-point reveal reveal-delay-3">
+            <i class="fa-solid fa-layer-group"></i>
+            <h4 data-i18n="mp3_t">Multiple Layers</h4>
+            <p data-i18n="mp3_d">Switch between satellite, streets, terrain</p>
+          </div>
+          <div class="map-point reveal reveal-delay-4">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <h4 data-i18n="mp4_t">Mobile Ready</h4>
+            <p data-i18n="mp4_d">Perfect on any device, anywhere</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-visual reveal reveal-delay-2">
+        <!-- Replace with map screenshot -->
+        <img src="mapa.png" alt="Interactive Map" style="width:100%; display:block;">
+        <div class="map-badge">
+          <i class="fa-solid fa-circle" style="color:#2ECC71; font-size:0.5rem;"></i>
+          <span data-i18n="map_badge">Live listings updated in real time</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DASHBOARD METRICS
+     ============================================================ -->
+<section id="dashboard-feature" class="section">
+  <div class="container">
+    <div class="dash-header reveal">
+      <span class="label" data-i18n="dash_label">Performance insights</span>
+      <h2 data-i18n="dash_title">Know exactly what's working.</h2>
+      <p style="margin-top:16px; max-width:560px;" data-i18n="dash_sub">Your dashboard gives you clarity: which listings attract the most attention, when your clients are most active, and where to focus your energy next.</p>
+    </div>
+
+    <div class="dash-screen reveal reveal-delay-1">
+      <div class="dash-chrome">
+        <div class="dash-dot r"></div>
+        <div class="dash-dot y"></div>
+        <div class="dash-dot g"></div>
+        <div class="dash-url">imapone.com/dashboard</div>
+      </div>
+      <!-- Replace with dashboard screenshot -->
+      <img src="dashboard-full.png" alt="Full Dashboard" style="width:100%; display:block; padding-top:36px;">
+    </div>
+
+    <div class="dash-metrics">
+      <div class="dash-metric reveal">
+        <i class="fa-solid fa-eye"></i>
+        <div class="num">2,400</div>
+        <div class="desc" data-i18n="dm1">Monthly views</div>
+      </div>
+      <div class="dash-metric reveal reveal-delay-1">
+        <i class="fa-solid fa-fire"></i>
+        <div class="num">38%</div>
+        <div class="desc" data-i18n="dm2">Avg. engagement rate</div>
+      </div>
+      <div class="dash-metric reveal reveal-delay-2">
+        <i class="fa-solid fa-users"></i>
+        <div class="num">127</div>
+        <div class="desc" data-i18n="dm3">Leads captured</div>
+      </div>
+      <div class="dash-metric reveal reveal-delay-3">
+        <i class="fa-solid fa-trophy"></i>
+        <div class="num">#1</div>
+        <div class="desc" data-i18n="dm4">Exclusive in your city</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AI CHATBOT
+     ============================================================ -->
+<section id="chatbot-feature" class="section">
+  <div class="container">
+    <div class="chat-grid">
+      <div class="chat-demo reveal">
+        <div class="chat-demo-header">
+          <i class="fa-solid fa-robot"></i>
+          <span data-i18n="chat_header">ImapOne AI Assistant</span>
+          <div class="dot"></div>
+        </div>
+        <div class="chat-messages">
+          <div class="chat-msg user" data-i18n="chat_q1">I'm looking for a 2-bedroom apartment near the city centre, budget under €1,200/month.</div>
+          <div class="chat-msg bot" data-i18n="chat_a1">
+            I found <strong>6 apartments</strong> that match your search in the centre area. The closest to your budget is a <strong>78m² apartment</strong> in the Marais district at <strong>€1,150/month</strong>. Shall I show it on the map?
+          </div>
+          <div class="chat-msg user" data-i18n="chat_q2">Yes! Does it have a balcony?</div>
+          <div class="chat-msg bot" data-i18n="chat_a2">
+            Yes — it has a <strong>south-facing balcony</strong> and is available from <strong>1st March</strong>. I can open the virtual tour right now if you'd like.
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <span data-i18n="chat_placeholder">Ask anything about properties...</span>
+          <div class="chat-send"><i class="fa-solid fa-paper-plane"></i></div>
+        </div>
+      </div>
+
+      <div class="chat-text reveal reveal-delay-1">
+        <span class="label" data-i18n="chat_label">AI Assistant</span>
+        <h2 data-i18n="chat_title">Your clients search by conversation, not by scrolling.</h2>
+        <div class="divider"></div>
+        <p class="description" data-i18n="chat_desc">
+          A built-in AI assistant helps visitors find the right property simply by describing what they want — in their own words, in their own language. It filters, suggests, and guides them directly to the most relevant listings.
+        </p>
+        <div class="chat-perks">
+          <div class="chat-perk">
+            <i class="fa-solid fa-comments"></i>
+            <p data-i18n="cp1">Understands natural language — no forms to fill, no complex filters to set.</p>
+          </div>
+          <div class="chat-perk">
+            <i class="fa-solid fa-globe"></i>
+            <p data-i18n="cp2">Responds in the visitor's own language — French, English, Spanish, and more.</p>
+          </div>
+          <div class="chat-perk">
+            <i class="fa-solid fa-bolt"></i>
+            <p data-i18n="cp3">Instantly surfaces matching properties and opens them directly on the map.</p>
+          </div>
+          <div class="chat-perk">
+            <i class="fa-solid fa-clock"></i>
+            <p data-i18n="cp4">Available 24/7 — your platform works for you even when you're with another client.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LANGUAGES STRIP
+     ============================================================ -->
+<section id="languages">
+  <div class="container">
+    <div style="display:flex; align-items:center; gap:40px; margin-bottom:20px;">
+      <span class="label" style="margin:0;" data-i18n="lang_label">Supported languages</span>
+      <div style="height:1px; flex:1; background:var(--border);"></div>
+    </div>
+  </div>
+  <div style="overflow:hidden;">
+    <div class="lang-strip">
+      <div class="lang-strip-inner" id="langStrip">
+        <div class="lang-item"><span class="flag">🇫🇷</span> French</div>
+        <div class="lang-item"><span class="flag">🇪🇸</span> Spanish</div>
+        <div class="lang-item"><span class="flag">🇵🇹</span> Portuguese</div>
+        <div class="lang-item"><span class="flag">🇬🇧</span> English</div>
+        <div class="lang-item"><span class="flag">🇩🇪</span> German</div>
+        <div class="lang-item"><span class="flag">🇮🇹</span> Italian</div>
+        <div class="lang-item"><span class="flag">🇹🇷</span> Turkish</div>
+        <div class="lang-item"><span class="flag">🇯🇵</span> Japanese</div>
+        <div class="lang-item"><span class="flag">🇨🇳</span> Chinese</div>
+        <div class="lang-item"><span class="flag">🌐</span> + More</div>
+        <!-- Duplicate for seamless loop -->
+        <div class="lang-item"><span class="flag">🇫🇷</span> French</div>
+        <div class="lang-item"><span class="flag">🇪🇸</span> Spanish</div>
+        <div class="lang-item"><span class="flag">🇵🇹</span> Portuguese</div>
+        <div class="lang-item"><span class="flag">🇬🇧</span> English</div>
+        <div class="lang-item"><span class="flag">🇩🇪</span> German</div>
+        <div class="lang-item"><span class="flag">🇮🇹</span> Italian</div>
+        <div class="lang-item"><span class="flag">🇹🇷</span> Turkish</div>
+        <div class="lang-item"><span class="flag">🇯🇵</span> Japanese</div>
+        <div class="lang-item"><span class="flag">🇨🇳</span> Chinese</div>
+        <div class="lang-item"><span class="flag">🌐</span> + More</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BUSINESS MODEL
+     ============================================================ -->
+<section id="model" class="section">
+  <div class="container">
+    <div class="model-header reveal">
+      <span class="label" data-i18n="model_label">The partnership model</span>
+      <h2 data-i18n="model_title">You only pay when you earn.<br>Not a day before.</h2>
+      <div class="divider"></div>
+      <p style="font-size:1rem; max-width:580px; line-height:1.9;" data-i18n="model_sub">
+        No monthly fees. No subscription. No hidden costs. ImapOne works the same way good partnerships work — we grow together, and only when a deal is closed does any money change hands.
+      </p>
+    </div>
+
+    <div class="model-cards">
+      <div class="model-card reveal">
+        <div class="model-card-num">01</div>
+        <div class="model-card-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h4 data-i18n="mc1_t">Become a Partner</h4>
+        <p data-i18n="mc1_d">You become the exclusive ImapOne partner for your city. One agent per city — no competition from other partners on the same platform.</p>
+      </div>
+      <div class="model-card reveal reveal-delay-1">
+        <div class="model-card-num">02</div>
+        <div class="model-card-icon"><i class="fa-solid fa-house-circle-check"></i></div>
+        <h4 data-i18n="mc2_t">Use Everything, Free</h4>
+        <p data-i18n="mc2_d">Add all your listings, use the full dashboard, the AI assistant, the guided tours — with no limits and no monthly cost. The platform is your tool.</p>
+      </div>
+      <div class="model-card reveal reveal-delay-2">
+        <div class="model-card-num">03</div>
+        <div class="model-card-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+        <h4 data-i18n="mc3_t">Share Only on Success</h4>
+        <p data-i18n="mc3_d">When a deal closes — sale or rental — 20% of your commission goes to ImapOne. If nothing is sold, nothing is paid. Simple, fair, aligned.</p>
+      </div>
+    </div>
+
+    <div class="model-highlight reveal">
+      <div>
+        <h3 class="model-highlight-title" data-i18n="mh_title">How the commission sharing works</h3>
+        <div class="divider"></div>
+        <p style="font-size:0.9rem; line-height:1.8;" data-i18n="mh_desc">
+          In France, Spain, and Portugal, real estate agents typically earn between 3% and 6% of the transaction value. ImapOne takes 20% of that commission — only when the deal is done. The rest is yours.
+        </p>
+        <p style="font-size:0.85rem; margin-top:16px; color:var(--gray);" data-i18n="mh_example">
+          If a €500,000 property closes and you earn 4%, your commission is €20,000. ImapOne receives €4,000. You keep €16,000 — and paid nothing during all the months you were working on it.
+        </p>
+      </div>
+      <div class="commission-visual">
+        <div class="commission-row">
+          <div class="commission-label" data-i18n="comm_yours">Your earnings</div>
+          <div class="commission-bar-wrap"><div class="commission-bar" style="width:80%;"></div></div>
+          <div class="commission-pct">80%</div>
+        </div>
+        <div class="commission-row">
+          <div class="commission-label" data-i18n="comm_ours">ImapOne share</div>
+          <div class="commission-bar-wrap"><div class="commission-bar" style="width:20%; background:linear-gradient(90deg, rgba(201,168,76,0.4), rgba(201,168,76,0.6));"></div></div>
+          <div class="commission-pct" style="color:var(--gray);">20%</div>
+        </div>
+        <p style="font-size:0.75rem; color:var(--gray); margin-top:16px; border-top:1px solid var(--border); padding-top:16px;" data-i18n="comm_note">
+          <i class="fa-solid fa-circle-info" style="color:var(--gold); margin-right:8px;"></i>
+          Only applied to your agent commission, not the property value.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SCALE MODEL
+     ============================================================ -->
+<section id="scale" class="section">
+  <div class="container">
+    <div class="scale-header reveal">
+      <span class="label" data-i18n="scale_label">How to grow in your city</span>
+      <h2 data-i18n="scale_title">From solo agent to city leader.</h2>
+      <div class="divider" style="margin:20px auto;"></div>
+      <p style="max-width:520px; font-size:0.95rem; line-height:1.8;" data-i18n="scale_sub">
+        This is our suggested model — a roadmap for partners who want to turn ImapOne into something bigger than a tool. It's how you can build a real presence in your city.
+      </p>
+    </div>
+
+    <div class="scale-steps">
+      <div class="scale-step reveal">
+        <div class="scale-step-num">1</div>
+        <h4 data-i18n="ss1_t">Launch your platform</h4>
+        <p data-i18n="ss1_d">Add your existing portfolio, set up your profile, and go live. Your city's ImapOne is now open for business.</p>
+      </div>
+      <div class="scale-step reveal reveal-delay-1">
+        <div class="scale-step-num">2</div>
+        <h4 data-i18n="ss2_t">Attract interest</h4>
+        <p data-i18n="ss2_d">Share your platform as your professional showcase. Bring clients through a tool that stands out from anything else in the market.</p>
+      </div>
+      <div class="scale-step reveal reveal-delay-2">
+        <div class="scale-step-num">3</div>
+        <h4 data-i18n="ss3_t">Grow your team</h4>
+        <p data-i18n="ss3_d">Invite other local agents to bring their listings to your platform. You manage the platform, they bring more portfolio and clients.</p>
+      </div>
+      <div class="scale-step reveal reveal-delay-3">
+        <div class="scale-step-num">4</div>
+        <h4 data-i18n="ss4_t">Lead your market</h4>
+        <p data-i18n="ss4_d">With a growing team, portfolio, and your exclusive position in the city, you become the go-to real estate reference where you operate.</p>
+      </div>
+    </div>
+
+    <div class="scale-note reveal">
+      <i class="fa-solid fa-lightbulb"></i>
+      <p data-i18n="scale_note">
+        <strong>Your call, your rules.</strong> The model above is a suggestion — you can grow at your own pace, alone or with a team. Some partners prefer to keep it personal and focused; others use it to build a full agency. ImapOne adapts to both.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXCLUSIVITY
+     ============================================================ -->
+<section id="exclusivity" class="section">
+  <div class="container">
+    <div class="excl-grid">
+      <div class="excl-visual reveal">
+        <div class="excl-map-frame">
+
+          <!-- City markers (visible over image) -->
+          <div class="city-pin paris"></div>
+          <div class="city-tooltip" data-i18n="paris_tooltip">Paris — Reserved</div>
+          <div class="city-pin madrid"></div>
+          <div class="city-pin lisbon"></div>
+          <div class="city-pin lyon"></div>
+          <div class="city-pin barcelona"></div>
+        </div>
+        <div class="excl-badge">
+          <span class="num">1</span>
+          <span class="txt" data-i18n="excl_badge">agent per city</span>
+        </div>
+      </div>
+
+      <div class="excl-text reveal reveal-delay-1">
+        <span class="label" data-i18n="excl_label">Exclusivity</span>
+        <h2 data-i18n="excl_title">Once your city is taken,<br>it's <em>taken.</em></h2>
+        <div class="divider"></div>
+        <p data-i18n="excl_desc">There is no city where two ImapOne partners compete with each other. When you associate with the platform in Paris, Lyon, Madrid or Lisbon — that city is yours, exclusively.</p>
+
+        <div class="excl-list">
+          <div class="excl-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <p data-i18n="ei1"><strong>No internal competition.</strong> No other agent on ImapOne can operate in your city.</p>
+          </div>
+          <div class="excl-item">
+            <i class="fa-solid fa-trophy"></i>
+            <p data-i18n="ei2"><strong>First mover advantage.</strong> The first agent to associate claims their city permanently.</p>
+          </div>
+          <div class="excl-item">
+            <i class="fa-solid fa-key"></i>
+            <p data-i18n="ei3"><strong>The platform is yours to manage.</strong> You decide who uses it alongside you in your market.</p>
+          </div>
+          <div class="excl-item">
+            <i class="fa-solid fa-arrows-to-dot"></i>
+            <p data-i18n="ei4"><strong>All attention on you.</strong> Every client who finds ImapOne in your city, finds you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRY IT — FREE ACCESS
+     ============================================================ -->
+<section id="try" class="section">
+  <div class="container">
+    <div class="try-grid">
+      <div class="try-text">
+        <span class="label reveal" data-i18n="try_label">Free access</span>
+        <h2 class="reveal reveal-delay-1" data-i18n="try_title">See it for yourself.<br>No commitment.</h2>
+        <div class="divider reveal reveal-delay-1"></div>
+        <p class="reveal reveal-delay-2" data-i18n="try_desc">
+          We prepared a demo account so you can explore the full platform — all features, the real dashboard, and every tool you would have as a partner. No signup required. Just log in and explore.
+        </p>
+
+        <div class="try-credentials reveal reveal-delay-2">
+          <h4 data-i18n="try_cred_title">Demo credentials</h4>
+          <div class="cred-row">
+            <i class="fa-solid fa-envelope"></i>
+            <span class="cred-lbl" data-i18n="cred_email">Email</span>
+            <span class="cred-val">agent@paris.com</span>
+          </div>
+          <div class="cred-row">
+            <i class="fa-solid fa-lock"></i>
+            <span class="cred-lbl" data-i18n="cred_pass">Password</span>
+            <span class="cred-val">demo1234</span>
+          </div>
+          <div class="cred-row">
+            <i class="fa-solid fa-city"></i>
+            <span class="cred-lbl" data-i18n="cred_city">City</span>
+            <span class="cred-val">paris-FR</span>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-3">
+          <a href="https://imapone.vercel.app/" target="_blank" class="btn btn-gold">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="try_btn">Open the platform</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="try-visual reveal reveal-delay-2">
+        <div class="try-screen">
+          <div class="dash-chrome">
+            <div class="dash-dot r"></div>
+            <div class="dash-dot y"></div>
+            <div class="dash-dot g"></div>
+            <div class="dash-url">imapone.com/dashboard</div>
+          </div>
+          <!-- Replace with platform demo screenshot -->
+          <img src="demo.png" alt="Platform Demo" style="width:100%; display:block; padding-top:36px;">
+        </div>
+        <p class="try-note" data-i18n="try_note">
+          <i class="fa-solid fa-circle-info"></i>
+          Demo account — data is illustrative and resets periodically.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     QUOTE
+     ============================================================ -->
+<section id="quote" class="section" style="background:var(--dark); border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="quote-wrap reveal">
+      <div class="quote-mark">"</div>
+      <p class="quote-text" data-i18n="quote_text">
+        The biggest portals compete for the same clients and charge you for the privilege. ImapOne gives you the tool, and only asks for a share when the work is done.
+      </p>
+      <div class="quote-author" data-i18n="quote_author">ImapOne — Partnership Philosophy</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA FINAL
+     ============================================================ -->
+<section id="cta" class="section">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-content reveal">
+      <span class="label" data-i18n="cta_label">Ready?</span>
+      <h2 data-i18n="cta_title">Your city is<br><span class="gold-grad">waiting for you.</span></h2>
+      <p data-i18n="cta_desc">Join a small group of agents across Europe who are choosing a smarter way to work. No monthly cost, no risk — just a better platform and a fair partnership.</p>
+      <div class="cta-actions">
+        <a href="#try" class="btn btn-gold">
+          <i class="fa-solid fa-play"></i> <span data-i18n="cta_btn1">Explore the platform</span>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#b5d6dadbc1d4d6c1f5dcd8d4c5dadbd09bd6dad8" class="btn btn-outline">
+          <i class="fa-solid fa-envelope"></i> <span data-i18n="cta_btn2">Contact us</span>
+        </a>
+      </div>
+      <p class="cta-fine" data-i18n="cta_fine">
+        <i class="fa-solid fa-circle-check" style="color:var(--gold);"></i>
+        No monthly fees &nbsp;·&nbsp; One city per partner &nbsp;·&nbsp; Full platform access from day one
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Imap<span>One</span></h3>
+        <p data-i18n="footer_desc">A professional real estate platform for agents who want to stand out, scale their business, and pay only when they win.</p>
+        <div style="display:flex; gap:16px; margin-top:24px;">
+          <a href="#" style="color:var(--gray); font-size:1.1rem; transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gray)'"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" style="color:var(--gray); font-size:1.1rem; transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gray)'"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" style="color:var(--gray); font-size:1.1rem; transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gray)'"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer_platform">Platform</h5>
+        <ul>
+          <li><a href="#features" data-i18n="footer_p1">Property listings</a></li>
+          <li><a href="#features" data-i18n="footer_p2">Guided tours</a></li>
+          <li><a href="#dashboard-feature" data-i18n="footer_p3">Dashboard</a></li>
+          <li><a href="#chatbot-feature" data-i18n="footer_p4">AI assistant</a></li>
+          <li><a href="#map-feature" data-i18n="footer_p5">Interactive map</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer_partner">Partnership</h5>
+        <ul>
+          <li><a href="#model" data-i18n="footer_q1">How it works</a></li>
+          <li><a href="#exclusivity" data-i18n="footer_q2">Exclusivity</a></li>
+          <li><a href="#scale" data-i18n="footer_q3">Growth model</a></li>
+          <li><a href="#try" data-i18n="footer_q4">Free access</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer_markets">Markets</h5>
+        <ul>
+          <li><a href="#">France</a></li>
+          <li><a href="#">Spain</a></li>
+          <li><a href="#">Portugal</a></li>
+          <li><a href="#" data-i18n="footer_other">Other cities</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#c3a0acadb7a2a0b783aaaea2b3acada6eda0acae" data-i18n="footer_contact">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="footer_copy">© 2025 ImapOne. All rights reserved.</p>
+      <p>
+        <a href="politica_de_privacidade.html" style="color:var(--gray); text-decoration:none; transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gray)'" data-i18n="footer_privacy">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="#" style="color:var(--gray); text-decoration:none; transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--gray)'" data-i18n="footer_terms">Terms of Use</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Nav scroll effect
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+  });
+});
+
+// ============================================================
+// THEME TOGGLE
+// ============================================================
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const icon = document.getElementById('themeIcon');
+  if (document.body.classList.contains('light')) {
+    icon.className = 'fa-solid fa-moon';
+  } else {
+    icon.className = 'fa-solid fa-sun';
+  }
+}
+
+// ============================================================
+// LANG SWITCHER
+// ============================================================
+function toggleLangMenu() {
+  const btn = document.getElementById('langBtn');
+  const dd = document.getElementById('langDropdown');
+  btn.classList.toggle('open');
+  dd.classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.lang-switcher')) {
+    document.getElementById('langBtn').classList.remove('open');
+    document.getElementById('langDropdown').classList.remove('open');
+  }
+});
+
+const LANGS = {
+  pt: { flag: '🇧🇷', name: 'PT' },
+  en: { flag: '🇬🇧', name: 'EN' },
+  es: { flag: '🇪🇸', name: 'ES' },
+  fr: { flag: '🇫🇷', name: 'FR' },
+  it: { flag: '🇮🇹', name: 'IT' }
+};
+
+const T = {
+pt: {
+  nav_platform:'Plataforma',nav_model:'Nosso Modelo',nav_grow:'Como Crescer',nav_exclusivity:'Exclusividade',nav_try:'Acesso Grátis',nav_cta:'Experimente agora',
+  hero_label:'ImapOne — Plataforma Imobiliária',hero_title_1:'Sua cidade.',hero_title_2:'Seus clientes.',hero_title_3:'Sua plataforma.',
+  hero_sub:'Uma ferramenta completa para corretores de imóveis na Europa que querem apresentar seu portfólio de forma moderna, profissional e inesquecível — sem pagar mensalidades.',
+  hero_btn1:'Explorar a plataforma',hero_btn2:'Nosso modelo de parceria',
+  mock_label:'Prévia ao vivo',mock_title:'Veja a plataforma<br><em>em ação.</em>',mock_desc:'Explore a experiência real do ImapOne — mapa interativo, listagem de imóveis, visitas guiadas e assistente de IA — tudo numa plataforma feita para corretores modernos.',mock_li1:'Mapa interativo com filtros inteligentes',mock_li2:'Cards profissionais com contato pelo WhatsApp',mock_li3:'Visitas imersivas e fotos 360°',mock_li4:'Assistente de IA que fala o idioma do seu cliente',mock_btn:'Abrir a plataforma',
+  stat1:'Idiomas suportados',stat2:'Corretor por cidade',stat3:'Custo mensal',scroll:'Descubra',
+  about_label:'O que é o ImapOne',about_title:'Mais do que um portal.<br>Uma ferramenta feita <em>para você.</em>',
+  about_desc:'O ImapOne é uma plataforma interativa onde você apresenta todo o seu portfólio imobiliário em um mapa inteligente — oferecendo aos seus clientes uma experiência imersiva para explorar, filtrar e se apaixonar por imóveis, de qualquer lugar do mundo.',
+  feat1_title:'Mapa Interativo',feat1_desc:'Todos os seus imóveis exibidos em um mapa visual e dinâmico. Os clientes pesquisam por bairro, tipo e preço em tempo real.',
+  feat2_title:'Visita Guiada',feat2_desc:'Imagens 360°, plantas baixas, fotos em alta resolução — tudo dentro de uma experiência de visita imersiva, sem sair de casa.',
+  feat3_title:'Dashboard Profissional',feat3_desc:'Acompanhe o desempenho, gerencie seus leads e monitore quais imóveis geram mais interesse — tudo em um só lugar.',
+  feat_label:'A plataforma',feat_title:'Tudo o que seu cliente precisa<br>para tomar uma decisão.',feat_sub:'Do primeiro olhar até o fechamento, o ImapOne oferece uma experiência completa — e dá a você controle em cada etapa.',
+  f1_tag:'Listagem de imóveis',f1_title:'Cards que comunicam elegância e clareza.',f1_desc:'Cada imóvel tem seu próprio card visual com fotos profissionais, preço, detalhes principais e um botão de acesso direto.',
+  f1_b1:'Foto principal em alta resolução',f1_b2:'Preço, área e quartos de relance',f1_b3:'Botão de contato via WhatsApp',f1_b4:'Tag de localização por bairro',
+  f2_tag:'Visita guiada',f2_title:'Uma visita completa sem sair do sofá.',f2_desc:'Os clientes exploram o imóvel através de uma experiência imersiva e guiada.',
+  f2_b1:'Fotos panorâmicas 360°',f2_b2:'Galeria de imagens em alta qualidade',f2_b3:'Upload de planta baixa',f2_b4:'Navegação cômodo a cômodo',f2_b5:'Modo tela cheia imersivo',
+  f3_tag:'Seu dashboard',f3_title:'Veja tudo. Controle tudo.',f3_desc:'Seu painel de gestão privado fornece dados em tempo real sobre o desempenho dos seus imóveis.',
+  f3_b1:'Visualizações e interações por imóvel',f3_b2:'Dias e horários de pico de atividade',f3_b3:'Gráfico de desempenho por tipo',f3_b4:'CRM: leads e pipeline de clientes',f3_b5:'Gerador de materiais de marketing',
+  map_label:'Mapa Interativo',map_title:'Toda a sua cidade.<br>Em um único mapa.',
+  map_desc:'Os clientes exploram visualmente a cidade, filtram imóveis por tipo, preço e bairro — tudo de forma fluida e intuitiva.',
+  mp1_t:'Filtros Inteligentes',mp1_d:'Tipo, preço, quartos e área em tempo real',mp2_t:'Geolocalização',mp2_d:'Mostra imóveis próximos à localização do cliente',
+  mp3_t:'Múltiplas Camadas',mp3_d:'Alterne entre satélite, ruas e terreno',mp4_t:'Mobile Friendly',mp4_d:'Perfeito em qualquer dispositivo, em qualquer lugar',
+  map_badge:'Imóveis em tempo real',
+  dash_label:'Métricas de desempenho',dash_title:'Saiba exatamente o que está funcionando.',dash_sub:'Seu dashboard oferece clareza: quais imóveis atraem mais atenção, quando seus clientes estão mais ativos.',
+  dm1:'Visualizações mensais',dm2:'Taxa média de engajamento',dm3:'Leads capturados',dm4:'Exclusivo na sua cidade',
+  chat_header:'Assistente IA ImapOne',
+  chat_q1:'Estou procurando um apartamento de 2 quartos perto do centro, orçamento até €1.200/mês.',
+  chat_a1:'Encontrei <strong>6 apartamentos</strong> que correspondem à sua busca. O mais próximo do seu orçamento é um <strong>apartamento de 78m²</strong> no bairro Marais por <strong>€1.150/mês</strong>. Quer que eu mostre no mapa?',
+  chat_q2:'Sim! Tem varanda?',chat_a2:'Sim — tem uma <strong>varanda voltada para o sul</strong> disponível a partir de <strong>1º de março</strong>. Posso abrir o tour virtual agora.',
+  chat_placeholder:'Pergunte qualquer coisa sobre imóveis...',
+  chat_label:'Assistente com IA',chat_title:'Seus clientes pesquisam por conversa, não por rolagem.',
+  chat_desc:'Um assistente de IA integrado ajuda os visitantes a encontrar o imóvel certo simplesmente descrevendo o que querem — com suas próprias palavras, no seu próprio idioma.',
+  cp1:'Entende linguagem natural — sem formulários, sem filtros complexos.',cp2:'Responde no idioma do visitante — francês, inglês, espanhol e muito mais.',
+  cp3:'Apresenta imóveis correspondentes e os abre diretamente no mapa.',cp4:'Disponível 24/7 — sua plataforma trabalha por você mesmo quando está com outro cliente.',
+  lang_label:'Idiomas suportados',
+  model_label:'O modelo de parceria',model_title:'Você só paga quando ganhar.<br>Nem um dia antes.',model_sub:'Sem mensalidade. Sem assinatura. Sem custos ocultos. O ImapOne funciona como uma boa parceria — crescemos juntos.',
+  mc1_t:'Torne-se Parceiro',mc1_d:'Você se torna o parceiro exclusivo do ImapOne na sua cidade. Um corretor por cidade — sem concorrência.',
+  mc2_t:'Use Tudo, de Graça',mc2_d:'Adicione todos os seus imóveis, use o dashboard completo, o assistente de IA, as visitas guiadas — sem limites e sem custo mensal.',
+  mc3_t:'Compartilhe Apenas no Sucesso',mc3_d:'Quando um negócio é fechado — venda ou aluguel — 20% da sua comissão vai para o ImapOne. Se nada for vendido, nada é pago.',
+  mh_title:'Como funciona o compartilhamento de comissão',mh_desc:'Na França, Espanha e Portugal, corretores geralmente ganham entre 3% e 6% do valor da transação. O ImapOne leva 20% — apenas quando o negócio é fechado.',
+  mh_example:'Se um imóvel de €500.000 é vendido e você ganha 4%, sua comissão é €20.000. O ImapOne recebe €4.000. Você fica com €16.000.',
+  comm_yours:'Seus ganhos',comm_ours:'Parte ImapOne',comm_note:'<i class="fa-solid fa-circle-info" style="color:var(--gold);margin-right:6px"></i>Aplicado apenas sobre sua comissão de corretor.',
+  scale_label:'Como crescer na sua cidade',scale_title:'De corretor solo a líder da cidade.',scale_sub:'Este é nosso modelo sugerido — um roteiro para parceiros que querem transformar o ImapOne em algo maior.',
+  ss1_t:'Lance sua plataforma',ss1_d:'Adicione seu portfólio atual, configure seu perfil e entre no ar.',
+  ss2_t:'Atraia interesse',ss2_d:'Compartilhe sua plataforma como sua vitrine profissional.',
+  ss3_t:'Monte sua equipe',ss3_d:'Convide outros corretores locais para trazer seus imóveis à plataforma.',
+  ss4_t:'Lidere seu mercado',ss4_d:'Com uma equipe crescente e sua posição exclusiva, você se torna a referência imobiliária da cidade.',
+  scale_note:'<strong>Sua decisão, suas regras.</strong> O modelo acima é uma sugestão — você pode crescer no seu ritmo, sozinho ou com uma equipe. O ImapOne se adapta aos dois.',
+  excl_label:'Exclusividade',excl_title:'Uma vez que sua cidade está ocupada,<br>ela está <em>ocupada.</em>',
+  excl_desc:'Não existe cidade onde dois parceiros ImapOne competem entre si. Quando você se associa em Paris, Lyon, Madri ou Lisboa — essa cidade é sua, com exclusividade.',
+  paris_tooltip:'Paris — Reservado',excl_badge:'corretor por cidade',
+  ei1:'<strong>Sem concorrência interna.</strong> Nenhum outro corretor no ImapOne pode operar na sua cidade.',
+  ei2:'<strong>Vantagem do pioneiro.</strong> O primeiro corretor a se associar garante sua cidade permanentemente.',
+  ei3:'<strong>A plataforma é sua para gerenciar.</strong> Você decide quem a usa ao seu lado.',
+  ei4:'<strong>Toda atenção em você.</strong> Todo cliente que encontrar o ImapOne na sua cidade, encontra você.',
+  try_label:'Acesso gratuito',try_title:'Veja por você mesmo.<br>Sem compromisso.',try_desc:'Preparamos uma conta demonstração para você explorar a plataforma completa — todos os recursos, o dashboard real e todas as ferramentas. Sem cadastro.',
+  try_cred_title:'Credenciais de demonstração',cred_email:'E-mail',cred_pass:'Senha',cred_city:'Cidade',try_btn:'Abrir a plataforma',
+  try_note:'Conta demonstração — os dados são ilustrativos e reiniciam periodicamente.',
+  quote_text:'Os grandes portais competem pelos mesmos clientes e ainda cobram por isso. O ImapOne te dá a ferramenta e só pede uma parte quando o trabalho está feito.',
+  quote_author:'ImapOne — Filosofia de Parceria',
+  cta_label:'Pronto?',cta_title:'Sua cidade está<br><span class="gold-grad">esperando por você.</span>',
+  cta_desc:'Junte-se a um pequeno grupo de corretores na Europa que estão escolhendo uma forma mais inteligente de trabalhar. Sem custo mensal, sem risco.',
+  cta_btn1:'Explorar a plataforma',cta_btn2:'Entrar em contato',
+  cta_fine:'<i class="fa-solid fa-circle-check" style="color:var(--gold)"></i> Sem mensalidade &nbsp;·&nbsp; Uma cidade por parceiro &nbsp;·&nbsp; Acesso completo desde o primeiro dia',
+  footer_desc:'Uma plataforma imobiliária profissional para corretores que querem se destacar e pagar apenas quando ganhar.',
+  footer_platform:'Plataforma',footer_p1:'Listagem de imóveis',footer_p2:'Visitas guiadas',footer_p3:'Dashboard',footer_p4:'Assistente IA',footer_p5:'Mapa interativo',
+  footer_partner:'Parceria',footer_q1:'Como funciona',footer_q2:'Exclusividade',footer_q3:'Modelo de crescimento',footer_q4:'Acesso gratuito',
+  footer_markets:'Mercados',footer_other:'Outras cidades',footer_contact:'Fale conosco',
+  footer_copy:'© 2025 ImapOne. Todos os direitos reservados.',footer_privacy:'Política de Privacidade',footer_terms:'Termos de Uso'
+},
+en: {
+  nav_platform:'Platform',nav_model:'Our Model',nav_grow:'How to Grow',nav_exclusivity:'Exclusivity',nav_try:'Free Access',nav_cta:'Try it now',
+  hero_label:'ImapOne — Real Estate Platform',hero_title_1:'Your city.',hero_title_2:'Your clients.',hero_title_3:'Your platform.',
+  hero_sub:'A complete tool designed for real estate agents in Europe who want to present their portfolio in a modern, professional, and unforgettable way — without paying monthly fees.',
+  hero_btn1:'Explore the platform',hero_btn2:'Our partnership model',
+  mock_label:'Live Preview',mock_title:'See the platform<br><em>in action.</em>',mock_desc:'Explore the real ImapOne experience — interactive map, property listings, guided tours, and AI assistant — all from one platform built for modern real estate agents.',mock_li1:'Full interactive map with smart filters',mock_li2:'Professional property cards with WhatsApp contact',mock_li3:'Immersive guided tours and 360° photos',mock_li4:'AI assistant that speaks your client\'s language',mock_btn:'Open the platform',stat2:'Agent per city',stat3:'Monthly cost',scroll:'Discover',
+  about_label:'What is ImapOne',about_title:'More than a listing site.<br>A tool built <em>for you.</em>',
+  about_desc:'ImapOne is an interactive platform where you present your entire real estate portfolio on an intelligent map — giving your clients an immersive experience to explore, filter, and fall in love with properties, from wherever they are in the world.',
+  feat1_title:'Interactive Map',feat1_desc:'All your listings displayed on a dynamic, visual map. Clients search by neighbourhood, type, and price in real time.',
+  feat2_title:'Guided Property Tours',feat2_desc:'360° images, floor plans, high-resolution photos — all inside an immersive visiting experience, without leaving home.',
+  feat3_title:'Professional Dashboard',feat3_desc:'Track performance, manage your leads, and monitor which listings generate the most interest — all in one place.',
+  feat_label:'The platform',feat_title:'Everything your client needs<br>to make a decision.',feat_sub:'From first glance to closing day, ImapOne gives buyers and renters a complete experience — and gives you control at every step.',
+  f1_tag:'Property listings',f1_title:'Cards that communicate elegance and clarity.',f1_desc:'Each listing has its own visual card with professional photos, price, key details, and a direct access button.',
+  f1_b1:'High-resolution main photo',f1_b2:'Price, area, bedrooms at a glance',f1_b3:'Instant WhatsApp contact button',f1_b4:'Neighbourhood location tag',
+  f2_tag:'Guided tour',f2_title:'A full visit without leaving the sofa.',f2_desc:"Clients explore the property through an immersive, guided experience. No need for a physical visit before they've already fallen in love.",
+  f2_b1:'360° panoramic photos',f2_b2:'Static high-quality image gallery',f2_b3:'Floor plan upload',f2_b4:'Room-by-room navigation',f2_b5:'Full-screen immersive mode',
+  f3_tag:'Your dashboard',f3_title:'See everything. Control everything.',f3_desc:"Your private management panel gives you real-time data on how your listings perform.",
+  f3_b1:'Views and interactions per listing',f3_b2:'Peak days and hours of activity',f3_b3:'Listing type performance chart',f3_b4:'CRM: leads and client pipeline',f3_b5:'Marketing materials generator',
+  map_label:'Interactive Map',map_title:'Your entire city.<br>On a single map.',
+  map_desc:'Clients can visually explore the city, filter listings by type, price, and neighbourhood — all in a fluid, intuitive experience.',
+  mp1_t:'Smart Filters',mp1_d:'Type, price, rooms and area in real time',mp2_t:'Geolocation',mp2_d:"Shows listings near the client's location",
+  mp3_t:'Multiple Layers',mp3_d:'Switch between satellite, streets, terrain',mp4_t:'Mobile Ready',mp4_d:'Perfect on any device, anywhere',
+  map_badge:'Live listings updated in real time',
+  dash_label:'Performance insights',dash_title:"Know exactly what's working.",dash_sub:'Your dashboard gives you clarity: which listings attract the most attention, when your clients are most active.',
+  dm1:'Monthly views',dm2:'Avg. engagement rate',dm3:'Leads captured',dm4:'Exclusive in your city',
+  chat_header:'ImapOne AI Assistant',
+  chat_q1:"I'm looking for a 2-bedroom apartment near the city centre, budget under €1,200/month.",
+  chat_a1:'I found <strong>6 apartments</strong> that match your search. The closest to your budget is a <strong>78m² apartment</strong> in the Marais district at <strong>€1,150/month</strong>. Shall I show it on the map?',
+  chat_q2:'Yes! Does it have a balcony?',chat_a2:"Yes — it has a <strong>south-facing balcony</strong> available from <strong>1st March</strong>. I can open the virtual tour right now if you'd like.",
+  chat_placeholder:'Ask anything about properties...',
+  chat_label:'AI Assistant',chat_title:'Your clients search by conversation, not by scrolling.',
+  chat_desc:"A built-in AI assistant helps visitors find the right property simply by describing what they want — in their own words, in their own language.",
+  cp1:'Understands natural language — no forms to fill, no complex filters to set.',cp2:"Responds in the visitor's own language — French, English, Spanish, and more.",
+  cp3:'Instantly surfaces matching properties and opens them directly on the map.',cp4:"Available 24/7 — your platform works for you even when you're with another client.",
+  lang_label:'Supported languages',
+  model_label:'The partnership model',model_title:'You only pay when you earn.<br>Not a day before.',model_sub:'No monthly fees. No subscription. No hidden costs. ImapOne works the same way good partnerships work.',
+  mc1_t:'Become a Partner',mc1_d:'You become the exclusive ImapOne partner for your city. One agent per city — no competition from other partners.',
+  mc2_t:'Use Everything, Free',mc2_d:'Add all your listings, use the full dashboard, the AI assistant, the guided tours — with no limits and no monthly cost.',
+  mc3_t:'Share Only on Success',mc3_d:'When a deal closes — sale or rental — 20% of your commission goes to ImapOne. If nothing is sold, nothing is paid.',
+  mh_title:'How the commission sharing works',mh_desc:'In France, Spain, and Portugal, real estate agents typically earn between 3% and 6% of the transaction value. ImapOne takes 20% — only when the deal is done.',
+  mh_example:"If a €500,000 property closes and you earn 4%, your commission is €20,000. ImapOne receives €4,000. You keep €16,000.",
+  comm_yours:'Your earnings',comm_ours:'ImapOne share',comm_note:"<i class='fa-solid fa-circle-info' style='color:var(--gold);margin-right:6px'></i>Only applied to your agent commission, not the property value.",
+  scale_label:'How to grow in your city',scale_title:'From solo agent to city leader.',scale_sub:"This is our suggested model — a roadmap for partners who want to turn ImapOne into something bigger than a tool.",
+  ss1_t:'Launch your platform',ss1_d:'Add your existing portfolio, set up your profile, and go live.',
+  ss2_t:'Attract interest',ss2_d:'Share your platform as your professional showcase.',
+  ss3_t:'Grow your team',ss3_d:'Invite other local agents to bring their listings to your platform.',
+  ss4_t:'Lead your market',ss4_d:'With a growing team and your exclusive position in the city, you become the go-to real estate reference.',
+  scale_note:"<strong>Your call, your rules.</strong> The model above is a suggestion — you can grow at your own pace, alone or with a team. ImapOne adapts to both.",
+  excl_label:'Exclusivity',excl_title:"Once your city is taken,<br>it's <em>taken.</em>",
+  excl_desc:'There is no city where two ImapOne partners compete with each other. When you associate in Paris, Lyon, Madrid or Lisbon — that city is yours, exclusively.',
+  paris_tooltip:'Paris — Reserved',excl_badge:'agent per city',
+  ei1:'<strong>No internal competition.</strong> No other agent on ImapOne can operate in your city.',
+  ei2:'<strong>First mover advantage.</strong> The first agent to associate claims their city permanently.',
+  ei3:'<strong>The platform is yours to manage.</strong> You decide who uses it alongside you in your market.',
+  ei4:'<strong>All attention on you.</strong> Every client who finds ImapOne in your city, finds you.',
+  try_label:'Free access',try_title:'See it for yourself.<br>No commitment.',try_desc:'We prepared a demo account so you can explore the full platform — all features, the real dashboard, and every tool you would have as a partner. No signup required.',
+  try_cred_title:'Demo credentials',cred_email:'Email',cred_pass:'Password',cred_city:'City',try_btn:'Open the platform',
+  try_note:'Demo account — data is illustrative and resets periodically.',
+  quote_text:'The biggest portals compete for the same clients and charge you for the privilege. ImapOne gives you the tool, and only asks for a share when the work is done.',
+  quote_author:'ImapOne — Partnership Philosophy',
+  cta_label:'Ready?',cta_title:'Your city is<br><span class="gold-grad">waiting for you.</span>',
+  cta_desc:'Join a small group of agents across Europe who are choosing a smarter way to work. No monthly cost, no risk — just a better platform and a fair partnership.',
+  cta_btn1:'Explore the platform',cta_btn2:'Contact us',
+  cta_fine:'<i class="fa-solid fa-circle-check" style="color:var(--gold)"></i> No monthly fees &nbsp;·&nbsp; One city per partner &nbsp;·&nbsp; Full platform access from day one',
+  footer_desc:'A professional real estate platform for agents who want to stand out, scale their business, and pay only when they win.',
+  footer_platform:'Platform',footer_p1:'Property listings',footer_p2:'Guided tours',footer_p3:'Dashboard',footer_p4:'AI assistant',footer_p5:'Interactive map',
+  footer_partner:'Partnership',footer_q1:'How it works',footer_q2:'Exclusivity',footer_q3:'Growth model',footer_q4:'Free access',
+  footer_markets:'Markets',footer_other:'Other cities',footer_contact:'Contact us',
+  footer_copy:'© 2025 ImapOne. All rights reserved.',footer_privacy:'Privacy Policy',footer_terms:'Terms of Use'
+},
+es: {
+  nav_platform:'Plataforma',nav_model:'Nuestro Modelo',nav_grow:'Cómo Crecer',nav_exclusivity:'Exclusividad',nav_try:'Acceso Gratis',nav_cta:'Pruébalo ahora',
+  hero_label:'ImapOne — Plataforma Inmobiliaria',hero_title_1:'Tu ciudad.',hero_title_2:'Tus clientes.',hero_title_3:'Tu plataforma.',
+  hero_sub:'Una herramienta completa para agentes inmobiliarios en Europa que quieren presentar su cartera de forma moderna, profesional e inolvidable — sin pagar cuotas mensuales.',
+  hero_btn1:'Explorar la plataforma',hero_btn2:'Nuestro modelo de asociación',
+  mock_label:'Vista previa en vivo',mock_title:'Ve la plataforma<br><em>en acción.</em>',mock_desc:'Explora la experiencia real de ImapOne — mapa interactivo, listados de propiedades, visitas guiadas y asistente de IA — todo en una plataforma para agentes modernos.',mock_li1:'Mapa interactivo con filtros inteligentes',mock_li2:'Tarjetas profesionales con contacto por WhatsApp',mock_li3:'Visitas inmersivas y fotos 360°',mock_li4:'Asistente IA que habla el idioma de tu cliente',mock_btn:'Abrir la plataforma',
+  stat1:'Idiomas soportados',stat2:'Agente por ciudad',stat3:'Coste mensual',scroll:'Descubrir',
+  about_label:'Qué es ImapOne',about_title:'Más que un portal.<br>Una herramienta hecha <em>para ti.</em>',
+  about_desc:'ImapOne es una plataforma interactiva donde presentas toda tu cartera inmobiliaria en un mapa inteligente — ofreciendo a tus clientes una experiencia inmersiva.',
+  feat1_title:'Mapa Interactivo',feat1_desc:'Todos tus inmuebles en un mapa visual y dinámico. Los clientes buscan por barrio, tipo y precio en tiempo real.',
+  feat2_title:'Visita Guiada',feat2_desc:'Imágenes 360°, planos, fotos en alta resolución — todo en una experiencia inmersiva, sin salir de casa.',
+  feat3_title:'Panel Profesional',feat3_desc:'Sigue el rendimiento, gestiona tus leads y monitorea qué inmuebles generan más interés.',
+  feat_label:'La plataforma',feat_title:'Todo lo que tu cliente necesita<br>para tomar una decisión.',feat_sub:'Desde el primer vistazo hasta el cierre, ImapOne ofrece una experiencia completa.',
+  f1_tag:'Listados de propiedades',f1_title:'Tarjetas que comunican elegancia y claridad.',f1_desc:'Cada inmueble tiene su propia tarjeta visual con fotos profesionales, precio y detalles clave.',
+  f1_b1:'Foto principal en alta resolución',f1_b2:'Precio, área y dormitorios de un vistazo',f1_b3:'Botón de contacto por WhatsApp',f1_b4:'Etiqueta de ubicación por barrio',
+  f2_tag:'Visita guiada',f2_title:'Una visita completa sin salir del sofá.',f2_desc:'Los clientes exploran el inmueble a través de una experiencia guiada e inmersiva.',
+  f2_b1:'Fotos panorámicas 360°',f2_b2:'Galería de imágenes de alta calidad',f2_b3:'Carga de planos',f2_b4:'Navegación habitación por habitación',f2_b5:'Modo pantalla completa inmersivo',
+  f3_tag:'Tu panel',f3_title:'Ve todo. Controla todo.',f3_desc:'Tu panel de gestión privado te ofrece datos en tiempo reale sobre el rendimiento de tus inmuebles.',
+  f3_b1:'Vistas e interacciones por inmueble',f3_b2:'Días y horas de mayor actividad',f3_b3:'Gráfico de rendimiento por tipo',f3_b4:'CRM: leads y pipeline de clientes',f3_b5:'Generador de materiales de marketing',
+  map_label:'Mapa Interactivo',map_title:'Toda tu ciudad.<br>En un solo mapa.',
+  map_desc:'Los clientes exploran visualmente la ciudad, filtran inmuebles por tipo, precio y barrio — todo de forma fluida e intuitiva.',
+  mp1_t:'Filtros Inteligentes',mp1_d:'Tipo, precio, habitaciones y área en tiempo real',mp2_t:'Geolocalización',mp2_d:'Muestra inmuebles cerca de la ubicación del cliente',
+  mp3_t:'Múltiples Capas',mp3_d:'Alterna entre satélite, calles y terreno',mp4_t:'Listo para Móvil',mp4_d:'Perfecto en cualquier dispositivo',
+  map_badge:'Inmuebles en tiempo real',
+  dash_label:'Métricas de rendimiento',dash_title:'Sabe exactamente qué funciona.',dash_sub:'Tu panel te da claridad: qué inmuebles atraen más atención y cuándo tus clientes están más activos.',
+  dm1:'Vistas mensuales',dm2:'Tasa de engagement promedio',dm3:'Leads capturados',dm4:'Exclusivo en tu ciudad',
+  chat_header:'Asistente IA de ImapOne',
+  chat_q1:'Busco un apartamento de 2 dormitorios cerca del centro, presupuesto hasta €1.200/mes.',
+  chat_a1:'Encontré <strong>6 apartamentos</strong> que coinciden. El más cercano a tu presupuesto es un <strong>apartamento de 78m²</strong> en el barrio Marais por <strong>€1.150/mes</strong>.',
+  chat_q2:'¡Sí! ¿Tiene terraza?',chat_a2:'Sí — tiene una <strong>terraza orientada al sur</strong> disponible desde el <strong>1 de marzo</strong>.',
+  chat_placeholder:'Pregunta cualquier cosa sobre propiedades...',
+  chat_label:'Asistente con IA',chat_title:'Tus clientes buscan por conversación, no desplazándose.',
+  chat_desc:'Un asistente de IA integrado ayuda a los visitantes a encontrar la propiedad adecuada simplemente describiendo lo que quieren.',
+  cp1:'Entiende lenguaje natural — sin formularios, sin filtros complejos.',cp2:'Responde en el idioma del visitante — francés, inglés, español y más.',
+  cp3:'Muestra inmuebles relevantes y los abre directamente en el mapa.',cp4:'Disponible 24/7.',
+  lang_label:'Idiomas soportados',
+  model_label:'El modelo de asociación',model_title:'Solo pagas cuando ganas.<br>Ni un día antes.',model_sub:'Sin cuotas mensuales. Sin suscripción. Sin costes ocultos.',
+  mc1_t:'Conviértete en Socio',mc1_d:'Te conviertes en el socio exclusivo de ImapOne en tu ciudad.',
+  mc2_t:'Usa Todo, Gratis',mc2_d:'Añade todos tus inmuebles, usa el panel completo, el asistente IA, las visitas guiadas — sin límites.',
+  mc3_t:'Comparte Solo en el Éxito',mc3_d:'Cuando se cierra un trato — venta o alquiler — el 20% de tu comisión va a ImapOne. Si nada se vende, nada se paga.',
+  mh_title:'Cómo funciona el reparto de comisión',mh_desc:'En Francia, España y Portugal, los agentes ganan entre el 3% y el 6% del valor de la transacción. ImapOne toma el 20% — solo cuando el trato está cerrado.',
+  mh_example:'Si una propiedad de €500.000 se cierra y ganas el 4%, tu comisión es €20.000. ImapOne recibe €4.000. Tú te quedas €16.000.',
+  comm_yours:'Tus ganancias',comm_ours:'Parte ImapOne',comm_note:"<i class='fa-solid fa-circle-info' style='color:var(--gold);margin-right:6px'></i>Solo aplicado a tu comisión de agente.",
+  scale_label:'Cómo crecer en tu ciudad',scale_title:'De agente solo a líder de la ciudad.',scale_sub:'Este es nuestro modelo sugerido — una hoja de ruta para socios que quieren hacer crecer ImapOne.',
+  ss1_t:'Lanza tu plataforma',ss1_d:'Añade tu cartera, configura tu perfil y sal en línea.',
+  ss2_t:'Atrae interés',ss2_d:'Comparte tu plataforma como tu escaparate profesional.',
+  ss3_t:'Desarrolla tu equipo',ss3_d:'Invita a otros agentes locales a traer sus inmuebles a tu plataforma.',
+  ss4_t:'Lidera tu mercado',ss4_d:'Con un equipo creciente y tu posición exclusiva, te conviertes en la referencia inmobiliaria.',
+  scale_note:"<strong>Tu decisión, tus reglas.</strong> El modelo es una sugerencia — puedes crecer a tu ritmo. ImapOne se adapta.",
+  excl_label:'Exclusividad',excl_title:"Una vez que tu ciudad está tomada,<br>está <em>tomada.</em>",
+  excl_desc:'No hay ciudad donde dos socios de ImapOne compitan entre sí. Cuando te asocias en París, Lyon, Madrid o Lisboa — esa ciudad es tuya, en exclusiva.',
+  paris_tooltip:'París — Reservado',excl_badge:'agente por ciudad',
+  ei1:'<strong>Sin competencia interna.</strong> Ningún otro agente en ImapOne puede operar en tu ciudad.',
+  ei2:'<strong>Ventaja del pionero.</strong> El primer agente en asociarse reclama su ciudad de forma permanente.',
+  ei3:'<strong>La plataforma es tuya para gestionar.</strong> Tú decides quién la usa junto a ti.',
+  ei4:'<strong>Toda la atención en ti.</strong> Cada cliente que encuentra ImapOne en tu ciudad, te encuentra a ti.',
+  try_label:'Acceso gratuito',try_title:'Compruébalo tú mismo.<br>Sin compromiso.',try_desc:'Hemos preparado una cuenta demo para que explores la plataforma completa. Sin registro.',
+  try_cred_title:'Credenciales de demo',cred_email:'Email',cred_pass:'Contraseña',cred_city:'Ciudad',try_btn:'Abrir la plataforma',
+  try_note:'Cuenta demo — los datos son ilustrativos y se reinician periódicamente.',
+  quote_text:'Los grandes portales compiten por los mismos clientes y te cobran por ello. ImapOne te da la herramienta y solo pide una parte cuando el trabajo está hecho.',
+  quote_author:'ImapOne — Filosofía de Asociación',
+  cta_label:'¿Listo?',cta_title:'Tu ciudad te está<br><span class="gold-grad">esperando.</span>',
+  cta_desc:'Únete a un pequeño grupo de agentes en Europa que están eligiendo una forma más inteligente de trabajar.',
+  cta_btn1:'Explorar la plataforma',cta_btn2:'Contáctanos',
+  cta_fine:'<i class="fa-solid fa-circle-check" style="color:var(--gold)"></i> Sin cuotas mensuales &nbsp;·&nbsp; Una ciudad por socio &nbsp;·&nbsp; Acceso completo desde el primer día',
+  footer_desc:'Una plataforma inmobiliaria profesional para agentes que quieren destacar y pagar solo cuando ganan.',
+  footer_platform:'Plataforma',footer_p1:'Listados de propiedades',footer_p2:'Visitas guiadas',footer_p3:'Panel',footer_p4:'Asistente IA',footer_p5:'Mapa interactivo',
+  footer_partner:'Asociación',footer_q1:'Cómo funciona',footer_q2:'Exclusividad',footer_q3:'Modelo de crecimiento',footer_q4:'Acceso gratuito',
+  footer_markets:'Mercados',footer_other:'Otras ciudades',footer_contact:'Contáctanos',
+  footer_copy:'© 2025 ImapOne. Todos los derechos reservados.',footer_privacy:'Política de Privacidad',footer_terms:'Términos de Uso'
+},
+fr: {
+  nav_platform:'Plateforme',nav_model:'Notre Modèle',nav_grow:'Comment Croître',nav_exclusivity:'Exclusivité',nav_try:'Accès Gratuit',nav_cta:'Essayez maintenant',
+  hero_label:'ImapOne — Plateforme Immobilière',hero_title_1:'Votre ville.',hero_title_2:'Vos clients.',hero_title_3:'Votre plateforme.',
+  hero_sub:'Un outil complet pour les agents immobiliers en Europe qui veulent présenter leur portefeuille de façon moderne, professionnelle et inoubliable — sans payer de frais mensuels.',
+  hero_btn1:'Explorer la plateforme',hero_btn2:'Notre modèle de partenariat',
+  mock_label:'Aperçu en direct',mock_title:'Voyez la plateforme<br><em>en action.</em>',mock_desc:'Explorez l\'expérience réelle d\'ImapOne — carte interactive, annonces immobilières, visites guidées et assistant IA — le tout sur une plateforme pour les agents modernes.',mock_li1:'Carte interactive avec filtres intelligents',mock_li2:'Cartes professionnelles avec contact WhatsApp',mock_li3:'Visites immersives et photos 360°',mock_li4:'Assistant IA qui parle la langue de votre client',mock_btn:'Ouvrir la plateforme',
+  stat1:'Langues supportées',stat2:'Agent par ville',stat3:'Coût mensuel',scroll:'Découvrir',
+  about_label:"Qu'est-ce qu'ImapOne",about_title:'Plus qu\'un portail.<br>Un outil fait <em>pour vous.</em>',
+  about_desc:"ImapOne est une plateforme interactive où vous présentez tout votre portefeuille immobilier sur une carte intelligente — offrant à vos clients une expérience immersive.",
+  feat1_title:'Carte Interactive',feat1_desc:'Tous vos biens sur une carte visuelle et dynamique. Les clients recherchent par quartier, type et prix en temps réel.',
+  feat2_title:'Visite Guidée',feat2_desc:'Images 360°, plans, photos haute résolution — tout dans une expérience immersive, sans quitter la maison.',
+  feat3_title:'Tableau de Bord Professionnel',feat3_desc:'Suivez les performances, gérez vos leads et surveillez quels biens génèrent le plus d\'intérêt.',
+  feat_label:'La plateforme',feat_title:'Tout ce dont votre client a besoin<br>pour prendre une décision.',feat_sub:'Du premier regard jusqu\'à la signature, ImapOne offre une expérience complète.',
+  f1_tag:'Annonces immobilières',f1_title:'Des cartes qui communiquent élégance et clarté.',f1_desc:'Chaque bien a sa propre carte visuelle avec photos professionnelles, prix et détails clés.',
+  f1_b1:'Photo principale haute résolution',f1_b2:'Prix, surface, chambres en un coup d\'œil',f1_b3:'Bouton de contact WhatsApp instantané',f1_b4:'Tag de localisation par quartier',
+  f2_tag:'Visite guidée',f2_title:'Une visite complète sans quitter son canapé.',f2_desc:'Les clients explorent le bien à travers une expérience guidée et immersive.',
+  f2_b1:'Photos panoramiques 360°',f2_b2:'Galerie photos haute qualité',f2_b3:'Upload de plan',f2_b4:'Navigation pièce par pièce',f2_b5:'Mode plein écran immersif',
+  f3_tag:'Votre tableau de bord',f3_title:'Tout voir. Tout contrôler.',f3_desc:'Votre panneau de gestion privé vous fournit des données en temps réel sur la performance de vos annonces.',
+  f3_b1:'Vues et interactions par annonce',f3_b2:'Jours et heures de pointe',f3_b3:'Graphique de performance par type',f3_b4:'CRM: leads et pipeline clients',f3_b5:'Générateur de supports marketing',
+  map_label:'Carte Interactive',map_title:'Toute votre ville.<br>Sur une seule carte.',
+  map_desc:'Les clients explorent visuellement la ville, filtrent les biens par type, prix et quartier — le tout de façon fluide et intuitive.',
+  mp1_t:'Filtres Intelligents',mp1_d:'Type, prix, pièces et surface en temps réel',mp2_t:'Géolocalisation',mp2_d:'Affiche les biens proches de la position du client',
+  mp3_t:'Couches Multiples',mp3_d:'Basculez entre satellite, rues, terrain',mp4_t:'Mobile Ready',mp4_d:'Parfait sur tous les appareils, partout',
+  map_badge:'Annonces mises à jour en temps réel',
+  dash_label:'Performances',dash_title:'Sachez exactement ce qui fonctionne.',dash_sub:'Votre tableau de bord vous donne de la clarté: quelles annonces attirent le plus l\'attention.',
+  dm1:'Vues mensuelles',dm2:'Taux d\'engagement moyen',dm3:'Leads capturés',dm4:'Exclusif dans votre ville',
+  chat_header:'Assistant IA ImapOne',
+  chat_q1:'Je cherche un appartement 2 pièces près du centre, budget jusqu\'à €1.200/mois.',
+  chat_a1:'J\'ai trouvé <strong>6 appartements</strong> qui correspondent. Le plus proche de votre budget est un <strong>appartement de 78m²</strong> dans le Marais à <strong>€1.150/mois</strong>.',
+  chat_q2:'Oui ! Il a un balcon ?',chat_a2:'Oui — il a un <strong>balcon exposé sud</strong> disponible à partir du <strong>1er mars</strong>.',
+  chat_placeholder:'Posez n\'importe quelle question sur les biens...',
+  chat_label:'Assistant IA',chat_title:'Vos clients cherchent par conversation, pas en faisant défiler.',
+  chat_desc:"Un assistant IA intégré aide les visiteurs à trouver le bon bien simplement en décrivant ce qu'ils veulent.",
+  cp1:'Comprend le langage naturel — sans formulaires, sans filtres complexes.',cp2:'Répond dans la langue du visitant — français, anglais, espagnol et plus.',
+  cp3:'Affiche instantanément les biens correspondants et les ouvre directement sur la carte.',cp4:'Disponible 24h/24, 7j/7.',
+  lang_label:'Langues supportées',
+  model_label:'Le modèle de partenariat',model_title:'Vous ne payez que lorsque vous gagnez.<br>Pas un jour avant.',model_sub:'Pas de frais mensuels. Pas d\'abonnement. Pas de coûts cachés.',
+  mc1_t:'Devenez Partenaire',mc1_d:'Vous devenez le partenaire exclusif d\'ImapOne dans votre ville.',
+  mc2_t:'Utilisez Tout, Gratuitement',mc2_d:'Ajoutez tous vos biens, utilisez le tableau de bord complet, l\'assistant IA, les visites guidées.',
+  mc3_t:'Partagez Seulement sur le Succès',mc3_d:'Quand un deal se conclut, 20% de votre commission va à ImapOne. Si rien n\'est vendu, rien n\'est payé.',
+  mh_title:'Comment fonctionne le partage de commission',mh_desc:'En France, Espagne et Portugal, les agents gagnent généralement entre 3% et 6%. ImapOne prend 20% — uniquement lorsque le deal est conclu.',
+  mh_example:'Si une propriété à 500 000 € est vendue et que vous gagnez 4%, votre commission est de 20 000 €. ImapOne reçoit 4 000 €. Vous gardez 16 000 €.',
+  comm_yours:'Vos gains',comm_ours:'Part ImapOne',comm_note:"<i class='fa-solid fa-circle-info' style='color:var(--gold);margin-right:6px'></i>Appliqué uniquement sur votre commission d'agent.",
+  scale_label:'Comment croître dans votre ville',scale_title:'D\'agent solo à leader de la ville.',scale_sub:'C\'est notre modèle suggéré — une feuille de route pour les partenaires.',
+  ss1_t:'Lancez votre plateforme',ss1_d:'Ajoutez votre portefeuille, configurez votre profil et allez en ligne.',
+  ss2_t:'Attirez l\'intérêt',ss2_d:'Partagez votre plateforme comme votre vitrine professionnelle.',
+  ss3_t:'Développez votre équipe',ss3_d:'Invitez d\'autres agents locaux à apporter leurs biens sur votre plateforme.',
+  ss4_t:'Dirigez votre marché',ss4_d:'Avec une équipe croissante et votre position exclusive, vous devenez la référence immobilière.',
+  scale_note:"<strong>Votre décision, vos règles.</strong> Le modèle est une suggestion. ImapOne s'adapte.",
+  excl_label:'Exclusivité',excl_title:"Une fois votre ville prise,<br>elle est <em>prise.</em>",
+  excl_desc:'Il n\'y a pas de ville où deux partenaires ImapOne se concurrencent. Lorsque vous vous associez à Paris, Lyon, Madrid ou Lisbonne — cette ville est à vous.',
+  paris_tooltip:'Paris — Réservé',excl_badge:'agent par ville',
+  ei1:"<strong>Pas de concurrence interne.</strong> Aucun autre agent sur ImapOne ne peut opérer dans votre ville.",
+  ei2:"<strong>Avantage du premier arrivé.</strong> Le premier agent à s'associer revendique sa ville de façon permanente.",
+  ei3:'<strong>La plateforme est la vôtre.</strong> Vous décidez qui l\'utilise à vos côtés.',
+  ei4:"<strong>Toute l'attention sur vous.</strong> Chaque client qui trouve ImapOne dans votre ville, vous trouve.",
+  try_label:'Accès gratuit',try_title:'Voyez par vous-même.<br>Sans engagement.',try_desc:'Nous avons préparé un compte démo pour que vous puissiez explorer la plateforme complète. Sans inscription.',
+  try_cred_title:'Identifiants de démonstration',cred_email:'Email',cred_pass:'Mot de passe',cred_city:'Ville',try_btn:'Ouvrir la plateforme',
+  try_note:'Compte démo — les données sont illustratives et se réinitialisent périodiquement.',
+  quote_text:"Les grands portails se battent pour les mêmes clients et vous font payer le privilège. ImapOne vous donne l'outil et ne demande qu'une part quand le travail est fait.",
+  quote_author:'ImapOne — Philosophie de Partenariat',
+  cta_label:'Prêt ?',cta_title:'Votre ville vous<br><span class="gold-grad">attend.</span>',
+  cta_desc:"Rejoignez un petit groupe d'agents à travers l'Europe qui choisissent une façon plus intelligente de travailler.",
+  cta_btn1:'Explorer la plateforme',cta_btn2:'Nous contacter',
+  cta_fine:"<i class='fa-solid fa-circle-check' style='color:var(--gold)'></i> Pas de frais mensuels &nbsp;·&nbsp; Une ville par partenaire &nbsp;·&nbsp; Accès complet dès le premier jour",
+  footer_desc:"Une plateforme immobilière professionnelle pour les agents qui veulent se démarquer et ne payer que lorsqu'ils gagnent.",
+  footer_platform:'Plateforme',footer_p1:'Annonces immobilières',footer_p2:'Visites guidées',footer_p3:'Tableau de bord',footer_p4:'Assistant IA',footer_p5:'Carte interactive',
+  footer_partner:'Partenariat',footer_q1:'Comment ça marche',footer_q2:'Exclusivité',footer_q3:'Modèle de croissance',footer_q4:'Accès gratuit',
+  footer_markets:'Marchés',footer_other:'Autres villes',footer_contact:'Nous contacter',
+  footer_copy:'© 2025 ImapOne. Tous droits réservés.',footer_privacy:'Politique de confidentialité',footer_terms:"Conditions d'utilisation"
+},
+it: {
+  nav_platform:'Piattaforma',nav_model:'Il Nostro Modello',nav_grow:'Come Crescere',nav_exclusivity:'Esclusività',nav_try:'Accesso Gratuito',nav_cta:'Provalo ora',
+  hero_label:'ImapOne — Piattaforma Immobiliare',hero_title_1:'La tua città.',hero_title_2:'I tuoi clienti.',hero_title_3:'La tua piattaforma.',
+  hero_sub:'Uno strumento completo per agenti immobiliari in Europa che vogliono presentare il loro portafoglio in modo moderno, professionale e indimenticabile — senza pagare canoni mensili.',
+  hero_btn1:'Esplora la piattaforma',hero_btn2:'Il nostro modello di partnership',
+  mock_label:'Anteprima dal vivo',mock_title:'Vedi la piattaforma<br><em>in azione.</em>',mock_desc:'Esplora l\'esperienza reale di ImapOne — mappa interattiva, annunci immobiliari, visite guidate e assistente IA — tutto su una piattaforma per agenti moderni.',mock_li1:'Mappa interattiva con filtri intelligenti',mock_li2:'Schede professionali con contatto WhatsApp',mock_li3:'Visite immersive e foto 360°',mock_li4:'Assistente IA che parla la lingua del tuo cliente',mock_btn:'Apri la piattaforma',
+  stat1:'Lingue supportate',stat2:'Agente per città',stat3:'Costo mensile',scroll:'Scopri',
+  about_label:"Cos'è ImapOne",about_title:"Più di un portale.<br>Uno strumento fatto <em>per te.</em>",
+  about_desc:"ImapOne è una piattaforma interattiva dove presenti l'intero portafoglio immobiliare su una mappa intelligente.",
+  feat1_title:'Mappa Interattiva',feat1_desc:'Tutti i tuoi immobili su una mappa visiva e dinamica.',
+  feat2_title:'Visita Guidata',feat2_desc:"Immagini 360°, planimetrie, foto ad alta risoluzione — tutto in un'esperienza immersiva.",
+  feat3_title:'Dashboard Professionale',feat3_desc:"Monitora le performance, gestisci i lead e controlla quali immobili generano più interesse.",
+  feat_label:'La piattaforma',feat_title:'Tutto ciò di cui il tuo cliente ha bisogno<br>per prendere una decisione.',feat_sub:"Dal primo sguardo alla firma, ImapOne offre un'esperienza completa.",
+  f1_tag:'Annunci immobiliari',f1_title:'Schede che comunicano eleganza e chiarezza.',f1_desc:"Ogni immobile ha la propria scheda visiva con foto professionali, prezzo e dettagli chiave.",
+  f1_b1:'Foto principale ad alta risoluzione',f1_b2:"Prezzo, superficie e camere a colpo d'occhio",f1_b3:'Pulsante di contatto WhatsApp istantaneo',f1_b4:'Tag di localizzazione per quartiere',
+  f2_tag:'Visita guidata',f2_title:'Una visita completa senza uscire dal divano.',f2_desc:"I clienti esplorano l'immobile attraverso un'esperienza guidata e immersiva.",
+  f2_b1:'Foto panoramiche 360°',f2_b2:'Galleria immagini alta qualità',f2_b3:'Caricamento planimetria',f2_b4:'Navigazione stanza per stanza',f2_b5:'Modalità schermo intero immersiva',
+  f3_tag:'La tua dashboard',f3_title:'Vedi tutto. Controlla tutto.',f3_desc:"Il tuo pannello di gestione privato ti fornisce dati in tempo reale sulle performance dei tuoi annunci.",
+  f3_b1:'Visualizzazioni e interazioni per annuncio',f3_b2:'Giorni e orari di punta',f3_b3:'Grafico performance per tipologia',f3_b4:'CRM: lead e pipeline clienti',f3_b5:'Generatore di materiali marketing',
+  map_label:'Mappa Interattiva',map_title:"Tutta la tua città.<br>In un'unica mappa.",
+  map_desc:"I clienti esplorano visivamente la città, filtrano gli immobili per tipologia, prezzo e quartiere.",
+  mp1_t:'Filtri Intelligenti',mp1_d:'Tipologia, prezzo, locali e superficie in tempo reale',mp2_t:'Geolocalizzazione',mp2_d:"Mostra immobili vicino alla posizione del cliente",
+  mp3_t:'Layer Multipli',mp3_d:'Passa da satellite a strade a terreno',mp4_t:'Mobile Friendly',mp4_d:'Perfetto su qualsiasi dispositivo',
+  map_badge:'Annunci aggiornati in tempo reale',
+  dash_label:'Statistiche di performance',dash_title:'Sai esattamente cosa funziona.',dash_sub:"La tua dashboard ti offre chiarezza: quali annunci attirano più attenzione.",
+  dm1:'Visualizzazioni mensili',dm2:'Tasso di engagement medio',dm3:'Lead acquisiti',dm4:'Esclusivo nella tua città',
+  chat_header:'Assistente IA ImapOne',
+  chat_q1:'Cerco un bilocale vicino al centro, budget fino a €1.200/mese.',
+  chat_a1:"Ho trovato <strong>6 appartamenti</strong> che corrispondono. Il più vicino al tuo budget è un <strong>appartamento di 78m²</strong> nel quartiere Marais a <strong>€1.150/mese</strong>.",
+  chat_q2:'Sì! Ha un balcone?',chat_a2:"Sì — ha un <strong>balcone esposto a sud</strong> disponibile dal <strong>1° marzo</strong>.",
+  chat_placeholder:'Chiedi qualsiasi cosa sugli immobili...',
+  chat_label:'Assistente con IA',chat_title:'I tuoi clienti cercano per conversazione, non scorrendo.',
+  chat_desc:"Un assistente IA integrato aiuta i visitatori a trovare l'immobile giusto semplicemente descrivendo ciò che vogliono.",
+  cp1:'Comprende il linguaggio naturale — nessun modulo da compilare.',cp2:'Risponde nella lingua del visitante — francese, inglese, spagnolo e altro.',
+  cp3:'Mostra istantaneamente gli immobili corrispondenti e li apre direttamente sulla mappa.',cp4:"Disponibile 24/7.",
+  lang_label:'Lingue supportate',
+  model_label:'Il modello di partnership',model_title:'Paghi solo quando guadagni.<br>Non un giorno prima.',model_sub:'Nessun canone mensile. Nessun abbonamento. Nessun costo nascosto.',
+  mc1_t:'Diventa Partner',mc1_d:'Diventi il partner esclusivo di ImapOne nella tua città.',
+  mc2_t:'Usa Tutto, Gratis',mc2_d:'Aggiungi tutti i tuoi immobili, usa la dashboard completa, l\'assistente IA, le visite guidate.',
+  mc3_t:'Condividi Solo sul Successo',mc3_d:'Quando un accordo si chiude, il 20% della tua commissione va a ImapOne. Se nulla viene venduto, nulla viene pagato.',
+  mh_title:'Come funziona la condivisione della commissione',mh_desc:"In Francia, Spagna e Portogallo, gli agenti guadagnano tipicamente tra il 3% e il 6%. ImapOne prende il 20% — solo quando l'accordo è concluso.",
+  mh_example:"Se una proprietà da €500.000 viene venduta e guadagni il 4%, la tua commissione è €20.000. ImapOne riceve €4.000. Tu tieni €16.000.",
+  comm_yours:'I tuoi guadagni',comm_ours:'Quota ImapOne',comm_note:"<i class='fa-solid fa-circle-info' style='color:var(--gold);margin-right:6px'></i>Applicato solo alla tua commissione di agente.",
+  scale_label:'Come crescere nella tua città',scale_title:'Da agente singolo a leader della città.',scale_sub:"Questo è il nostro modello suggerito — una roadmap per i partner che vogliono trasformare ImapOne.",
+  ss1_t:'Lancia la tua piattaforma',ss1_d:"Aggiungi il tuo portafoglio attuale, configura il tuo profilo e vai online.",
+  ss2_t:'Attira interesse',ss2_d:"Condividi la tua piattaforma come vetrina professionale.",
+  ss3_t:'Costruisci il tuo team',ss3_d:"Invita altri agenti locali a portare i loro immobili sulla tua piattaforma.",
+  ss4_t:'Guida il tuo mercato',ss4_d:"Con un team in crescita e la tua posizione esclusiva, diventi il punto di riferimento immobiliare.",
+  scale_note:"<strong>La tua decisione, le tue regole.</strong> Il modello è un suggerimento. ImapOne si adatta.",
+  excl_label:'Esclusività',excl_title:"Una volta che la tua città è presa,<br>è <em>presa.</em>",
+  excl_desc:"Non esiste una città dove due partner ImapOne si fanno concorrenza. Quando ti associi a Parigi, Lione, Madrid o Lisbona — quella città è tua, in esclusiva.",
+  paris_tooltip:'Parigi — Riservata',excl_badge:'agente per città',
+  ei1:'<strong>Nessuna concorrenza interna.</strong> Nessun altro agente su ImapOne può operare nella tua città.',
+  ei2:'<strong>Vantaggio del primo arrivato.</strong> Il primo agente ad associarsi rivendica la propria città in modo permanente.',
+  ei3:'<strong>La piattaforma è tua da gestire.</strong> Decidi tu chi la usa al tuo fianco.',
+  ei4:"<strong>Tutta l'attenzione su di te.</strong> Ogni cliente che trova ImapOne nella tua città, trova te.",
+  try_label:'Accesso gratuito',try_title:'Vedilo tu stesso.<br>Senza impegno.',try_desc:"Abbiamo preparato un account demo per esplorare la piattaforma completa. Senza registrazione.",
+  try_cred_title:'Credenziali demo',cred_email:'Email',cred_pass:'Password',cred_city:'Città',try_btn:'Apri la piattaforma',
+  try_note:'Account demo — i dati sono illustrativi e si resettano periodicamente.',
+  quote_text:"I grandi portali competono per gli stessi clienti e ti fanno pagare il privilegio. ImapOne ti dà lo strumento e chiede solo una parte quando il lavoro è fatto.",
+  quote_author:'ImapOne — Filosofia di Partnership',
+  cta_label:'Pronto?',cta_title:'La tua città ti sta<br><span class="gold-grad">aspettando.</span>',
+  cta_desc:"Unisciti a un piccolo gruppo di agenti in Europa che stanno scegliendo un modo più intelligente di lavorare.",
+  cta_btn1:'Esplora la piattaforma',cta_btn2:'Contattaci',
+  cta_fine:"<i class='fa-solid fa-circle-check' style='color:var(--gold)'></i> Nessun canone mensile &nbsp;·&nbsp; Una città per partner &nbsp;·&nbsp; Accesso completo dal primo giorno",
+  footer_desc:"Una piattaforma immobiliare professionale per agenti che vogliono distinguersi e pagare solo quando guadagnano.",
+  footer_platform:'Piattaforma',footer_p1:'Annunci immobiliari',footer_p2:'Visite guidate',footer_p3:'Dashboard',footer_p4:'Assistente IA',footer_p5:'Mappa interattiva',
+  footer_partner:'Partnership',footer_q1:'Come funziona',footer_q2:'Esclusività',footer_q3:'Modello di crescita',footer_q4:'Accesso gratuito',
+  footer_markets:'Mercati',footer_other:'Altre città',footer_contact:'Contattaci',
+  footer_copy:'© 2025 ImapOne. Tutti i diritti riservati.',footer_privacy:'Informativa sulla Privacy',footer_terms:"Termini di Utilizzo"
+}
+};
+
+function setLang(lang) {
+  const info = LANGS[lang];
+  document.getElementById('currentFlag').textContent = info.flag;
+  document.getElementById('currentLangName').textContent = info.name;
+  document.querySelectorAll('.lang-option').forEach((el, i) => {
+    el.classList.remove('active');
+    if (Object.keys(LANGS)[i] === lang) el.classList.add('active');
+  });
+  document.getElementById('langBtn').classList.remove('open');
+  document.getElementById('langDropdown').classList.remove('open');
+  // Apply translations
+  const t = T[lang];
+  if (!t) return;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  // Update html lang attribute
+  document.documentElement.lang = lang;
+}
+</script>
+</body>
+</html>
